@@ -54,7 +54,7 @@ content/
 │   ├── 2024-raicom/{entry.toml, cover.webp}
 │   └── 2024-optoelectronic/{entry.toml, cover.webp}
 │
-└── cv/                               # 路由 /cv/
+└── cv/                               # 路由 /cv/ (暂时下线, 见 config.toml 的 [[navigation]])
     ├── _page.toml
     ├── cv.en.md
     └── cv.zh.md
@@ -166,9 +166,11 @@ label = { en = "Certificate", zh = "获奖证书" }
 - **不要**在 `content/awards/_page.toml` 里手写 `[[items]]`。条目列表由加载器扫描子文件夹自动生成。
 - 排序规则: `order` 升序 → `date` 降序 → 文件夹名升序。想调顺序就改 `order`, 不要指望文件系统的天然顺序。
 - 排序用的 `date` 取的是 **`default_locale` 那一支**, 所以就算 `date` 写成 localized value (`{ en = "2026 - Present", zh = "2026 至今" }`), 各语言的顺序也保持一致。仍然建议: 只要一页里有多个条目, 就显式写 `order`。
-- 学术服务没有单独的页面, 写在简历里 (下一节)。老链接 `/services/` 会跳到 `/cv/`。
+- 学术服务没有单独的页面, 写在简历里 (下一节)。简历下线期间, 老链接 `/services/` 会跳到首页。
 
 ### 简历 `content/cv/cv.<语言>.md`
+
+> 简历页暂时下线: `content/config.toml` 最后一段 `[[navigation]]` 注释掉了, 取消注释就恢复。恢复时把 `src/app/services/page.tsx` 的跳转改回 `/cv/`。
 
 二级标题是左栏的小标题, 每个条目按这个格式写, 日期会自动靠右:
 

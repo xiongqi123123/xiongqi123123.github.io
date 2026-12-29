@@ -101,7 +101,7 @@ content/<页面>/<条目 id>/
 | 开源项目页 | `src/components/projects/ProjectsList.tsx` |
 | 奖项页 | `src/components/pages/CardPage.tsx` |
 | 奖项页和首页开源项目共用的小格子 | `src/components/ui/Tile.tsx` |
-| 简历 | `src/components/pages/TextPage.tsx` |
+| 简历 (页面暂时下线, `content/config.toml` 里注释掉了导航) | `src/components/pages/TextPage.tsx` |
 | 404 | `src/app/not-found.tsx` + `src/components/pages/NotFoundPage.tsx` |
 | 动态 | `src/components/home/News.tsx` |
 

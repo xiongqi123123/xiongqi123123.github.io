@@ -71,7 +71,8 @@ en = "English"
 #   target = content/<target>/ 目录名 = 路由 slug = one-page 模式的 DOM id
 #   target / type / href 是语言无关结构, 只写一次; 只有 title 是多语言
 #   ★ target 与 href 已冻结, 任何情况下不得修改
-#   /services 已并入简历, 老链接由 src/app/services/page.tsx 跳到 /cv/
+#   简历页 (cv) 暂时下线: 取消最后那段 [[navigation]] 的注释就恢复, 内容都还在 content/cv/
+#   /services 已并入简历; 简历下线期间, 老链接由 src/app/services/page.tsx 跳到首页
 # ---------------------------------------------------------------------------
 [[navigation]]
 type = "page"
@@ -97,8 +98,8 @@ target = "projects"
 href = "/projects"
 title = { en = "Open Source", zh = "开源项目" }
 
-[[navigation]]
-type = "page"
-target = "cv"
-href = "/cv"
-title = { en = "CV", zh = "简历" }
+# [[navigation]]
+# type = "page"
+# target = "cv"
+# href = "/cv"
+# title = { en = "CV", zh = "简历" }
