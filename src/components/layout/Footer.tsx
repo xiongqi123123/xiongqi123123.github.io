@@ -1,7 +1,10 @@
 'use client';
 
+import { motion } from 'framer-motion';
 import { useLocaleStore } from '@/lib/stores/localeStore';
 import { useMessages } from '@/lib/i18n/useMessages';
+import { BearCar } from '@/components/ui/Bear';
+import { HandLine } from '@/components/ui/drawn';
 
 interface FooterProps {
   lastUpdated?: string;
@@ -20,20 +23,24 @@ export default function Footer({ lastUpdated, lastUpdatedByLocale, defaultLocale
     new Date().toLocaleDateString(locale || 'en-US', { year: 'numeric', month: 'long', day: 'numeric' });
 
   return (
-    <footer className="border-t border-neutral-200/50 bg-neutral-50/50 dark:bg-neutral-900/50">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-        <div className="flex flex-col sm:flex-row justify-between items-center gap-2">
-          <p className="text-xs text-neutral-500">
-            {messages.footer.lastUpdated}: {resolvedLastUpdated}
-          </p>
-          <p className="text-xs text-neutral-500 flex items-center">
-            <a href="https://github.com/xyjoey/PRISM" target="_blank" rel="noopener noreferrer">
-              {messages.footer.builtWithPrism}
-            </a>
-            <span className="ml-2">🚀</span>
-          </p>
-        </div>
+    <motion.footer initial="hidden" whileInView="shown" viewport={{ once: true }} className="overflow-x-clip">
+      {/* The road runs off both sides of the page; the bear drives in along it and parks. */}
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <motion.div
+          className="-mb-1 ml-auto w-28"
+          variants={{ hidden: { x: '-60vw' }, shown: { x: 0 } }}
+          transition={{ duration: 2.2, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <BearCar className="w-full" />
+        </motion.div>
       </div>
-    </footer>
+      <HandLine className="block w-full" />
+      <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-x-6 gap-y-1 px-4 pt-4 pb-8 text-xs text-neutral-500 sm:px-6 lg:px-8">
+        <p>{messages.footer.lastUpdated} {resolvedLastUpdated}</p>
+        <a href="https://github.com/xyjoey/PRISM" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-accent">
+          {messages.footer.builtWithPrism}
+        </a>
+      </div>
+    </motion.footer>
   );
 }

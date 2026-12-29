@@ -54,17 +54,13 @@ content/
 │   ├── 2024-raicom/{entry.toml, cover.webp}
 │   └── 2024-optoelectronic/{entry.toml, cover.webp}
 │
-├── services/                         # 路由 /services/
-│   ├── _page.toml
-│   └── ieee-iot-j-reviewer/entry.toml
-│
 └── cv/                               # 路由 /cv/
     ├── _page.toml
     ├── cv.en.md
     └── cv.zh.md
 ```
 
-**核心思想: 一个文件夹 = 一个条目。** 一篇论文 / 一个奖项 / 一项服务的文本、封面图、证书 PDF 全部住在同一个文件夹里。加一篇论文 = 建一个文件夹, 不用再去三个地方翻。
+**核心思想: 一个文件夹 = 一个条目。** 一篇论文 / 一个奖项的文本、封面图、证书 PDF 全部住在同一个文件夹里。加一篇论文 = 建一个文件夹, 不用再去三个地方翻。
 
 ### 资源是怎么到浏览器的
 
@@ -132,7 +128,7 @@ Markdown 走的是文件名后缀: `bio.zh.md` → `bio.en.md` → `bio.md`, 找
 
 ---
 
-## 4. 加一个奖项 / 一项服务 (card 页)
+## 4. 加一个奖项 (card 页)
 
 1. 建文件夹: `content/awards/<年份>-<赛事简称>/`
    命名只允许小写 ASCII `[a-z0-9-]`, 例如 `2025-robocup`。
@@ -141,7 +137,7 @@ Markdown 走的是文件名后缀: `bio.zh.md` → `bio.en.md` → `bio.md`, 找
 
 ```toml
 order = 0                                          # 升序, 数字小的排前面; 不写的排到最后
-date = "2025.06"                                   # 右上角日期胶囊, 原样显示
+date = "2025.06"                                   # 底行右侧的日期, 原样显示
 image = "/assets/awards/2025-robocup/cover.webp"    # 也可以只写 "cover.webp", 按本条目文件夹解析
 
 title = { en = "RoboCup", zh = "机器人世界杯" }
@@ -170,7 +166,20 @@ label = { en = "Certificate", zh = "获奖证书" }
 - **不要**在 `content/awards/_page.toml` 里手写 `[[items]]`。条目列表由加载器扫描子文件夹自动生成。
 - 排序规则: `order` 升序 → `date` 降序 → 文件夹名升序。想调顺序就改 `order`, 不要指望文件系统的天然顺序。
 - 排序用的 `date` 取的是 **`default_locale` 那一支**, 所以就算 `date` 写成 localized value (`{ en = "2026 - Present", zh = "2026 至今" }`), 各语言的顺序也保持一致。仍然建议: 只要一页里有多个条目, 就显式写 `order`。
-- 学术服务 (`content/services/<机构>-<角色>/entry.toml`) 用法完全一样。
+- 学术服务没有单独的页面, 写在简历里 (下一节)。老链接 `/services/` 会跳到 `/cv/`。
+
+### 简历 `content/cv/cv.<语言>.md`
+
+二级标题是左栏的小标题, 每个条目按这个格式写, 日期会自动靠右:
+
+```markdown
+## 学术服务
+
+- **审稿人** *2026 - 至今*
+  *IEEE Internet of Things Journal*，审阅物联网领域的投稿论文
+```
+
+顺序固定: `**名称**`, 空格, `*日期*`, 换行后是说明。条目之间不要空行, 不按这个格式写的条目会当普通文字显示。
 
 ---
 
@@ -178,7 +187,7 @@ label = { en = "Certificate", zh = "获奖证书" }
 
 1. 建文件夹: `content/publications/<citation key>/`
    **文件夹名必须等于 BibTeX 的 citation key**, 例如 `xiong2026mind`。构建期会强制校验, 不一致直接构建失败。
-2. 把预览图和论文 PDF 放进去: `preview.webp`、`paper.pdf`。
+2. 把预览图和论文 PDF 放进去: `preview.webp`、`paper.pdf`。没有预览图就不写 `preview`, 这篇的文字会占满整行。
 3. 写 `entry.bib`, **一个文件有且仅有一条** `@xxx{...}`:
 
 ```bibtex
@@ -194,7 +203,7 @@ label = { en = "Certificate", zh = "获奖证书" }
   doi = {...},
   code = {https://github.com/...},
   abstract = {...},
-  description={首页/列表里显示的一句话摘要。},
+  description={没有 abstract 时才显示的一句话摘要。},
   keywords={End-to-End Autonomous Driving, Motion Planning}
 }
 ```
@@ -244,9 +253,9 @@ BibTeX 按钮就不显示。正式 bib 出来后删掉这一行即可恢复。
 |---|---|---|---|
 | `type` | `about` / `publication` / `card` / `project` / `text` | ✅ | 页面类型, 语言无关 |
 | `title` | localized string | ✅ | 页面标题 (也是浏览器标签页的 `<title>`) |
-| `description` | localized string | ❌ | 页面副标题 |
+| `description` | localized string | ❌ | 搜索结果和分享链接里的页面简介, 页面上不显示 |
 | `source` | string | `publication` / `text` 必填 | 相对 `content/` 根的路径或目录名 |
-| `[profile]` | — | `about` 专用 | `research_interests` |
+| `[profile]` | — | `about` 专用 | `greeting` / `headline`: 首页大字, `*星号*` 之间的词画蜡笔线; `research_interests`: 只用作网页关键词 (SEO), 页面上不显示 |
 | `[[sections]]` | 数组 | `about` 专用 | 首页分区; `id`/`type`/`source`/`filter`/`limit` 语言无关, 只有 `title` 多语言 |
 | `items` | — | **禁止手写** | card 页由加载器扫描子目录生成 |
 

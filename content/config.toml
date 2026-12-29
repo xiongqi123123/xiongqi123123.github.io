@@ -18,18 +18,24 @@ last_updated = { en = "December 29, 2026", zh = "2026年12月29日" }
 
 [author]
 name = { en = "Qi Xiong", zh = "熊旗" }
-title = { en = "Master's student", zh = "硕士研究生" }
-institution = { en = "Xidian University", zh = "西安电子科技大学" }
 avatar = "/assets/site/avatar.webp"
 
-# 额外身份, 显示在 institution 下方; 一行一个, 以后再加身份直接往数组里追, 不用改代码
-[author.affiliations]
-en = ["Intern, D-Robotics"]
-zh = ["地瓜机器人实习生"]
+# 身份, 显示在首页大字下方; 再加一个就再写一段 [[author.roles]]
+# drawing 是名字旁边的小画, 可选值见 src/components/ui/marks.tsx 的 drawings
+[[author.roles]]
+place = { en = "Xidian University", zh = "西安电子科技大学" }
+role = { en = "Master's student", zh = "硕士研究生" }
+drawing = "school"
+
+[[author.roles]]
+place = { en = "D-Robotics", zh = "地瓜机器人" }
+role = { en = "Intern", zh = "实习生" }
+drawing = "drobotics"
 
 [social]
 # Contact information (leave blank or delete to hide)
 email = "xiongqi@stu.xidian.edu.cn"
+# 首页在它旁边画的是大雁塔; 换城市时记得一起换 src/components/home/Hero.tsx 里的 pagoda
 location = { en = "Xi'an, China", zh = "西安，中国" }
 location_url = "https://www.google.com/maps/search/?api=1&query=Xidian+University"
 google_scholar = "https://scholar.google.com/citations?user=alkeilYAAAAJ&hl=zh-CN"
@@ -41,8 +47,6 @@ en = ["Xidian University,", "Xi'an, China"]
 zh = ["主楼 312 室，", "西安电子科技大学，西安，中国"]
 
 [features]
-# Show a like button on the about page
-enable_likes = true
 # Display all subpages on a single page
 enable_one_page_mode = false
 
@@ -67,6 +71,7 @@ en = "English"
 #   target = content/<target>/ 目录名 = 路由 slug = one-page 模式的 DOM id
 #   target / type / href 是语言无关结构, 只写一次; 只有 title 是多语言
 #   ★ target 与 href 已冻结, 任何情况下不得修改
+#   /services 已并入简历, 老链接由 src/app/services/page.tsx 跳到 /cv/
 # ---------------------------------------------------------------------------
 [[navigation]]
 type = "page"
@@ -85,12 +90,6 @@ type = "page"
 target = "awards"
 href = "/awards"
 title = { en = "Awards", zh = "奖项" }
-
-[[navigation]]
-type = "page"
-target = "services"
-href = "/services"
-title = { en = "Services", zh = "服务" }
 
 [[navigation]]
 type = "page"

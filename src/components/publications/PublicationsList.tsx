@@ -1,17 +1,13 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import {
-    MagnifyingGlassIcon,
-    FunnelIcon,
-    CalendarIcon,
-    BookOpenIcon
-} from '@heroicons/react/24/outline';
 import { Publication } from '@/types/publication';
 import { PublicationPageConfig } from '@/types/page';
-import { cn } from '@/lib/utils';
 import { useMessages } from '@/lib/i18n/useMessages';
+import { BearSheet } from '@/components/ui/Bear';
+import { HandLine, Heading, rise } from '@/components/ui/drawn';
+import { Mark } from '@/components/ui/marks';
 import PublicationCard from './PublicationCard';
 
 interface PublicationsListProps {
@@ -22,174 +18,115 @@ interface PublicationsListProps {
 
 export default function PublicationsList({ config, publications, embedded = false }: PublicationsListProps) {
     const messages = useMessages();
-    const [searchQuery, setSearchQuery] = useState('');
-    const [selectedYear, setSelectedYear] = useState<number | 'all'>('all');
-    const [selectedType, setSelectedType] = useState<string | 'all'>('all');
-    const [showFilters, setShowFilters] = useState(false);
+    const [query, setQuery] = useState('');
+    const [year, setYear] = useState<number>();
+    const [type, setType] = useState<Publication['type']>();
 
-    // Extract unique years and types for filters
-    const years = useMemo(() => {
-        const uniqueYears = Array.from(new Set(publications.map(p => p.year)));
-        return uniqueYears.sort((a, b) => b - a);
-    }, [publications]);
+    const years = [...new Set(publications.map((pub) => pub.year))].sort((a, b) => b - a);
+    const types = [...new Set(publications.map((pub) => pub.type))].sort();
 
-    const types = useMemo(() => {
-        const uniqueTypes = Array.from(new Set(publications.map(p => p.type)));
-        return uniqueTypes.sort();
-    }, [publications]);
-
-    // Filter publications
-    const filteredPublications = useMemo(() => {
-        return publications.filter(pub => {
-            const matchesSearch =
-                pub.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                pub.authors.some(author => author.name.toLowerCase().includes(searchQuery.toLowerCase())) ||
-                pub.journal?.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                pub.conference?.toLowerCase().includes(searchQuery.toLowerCase());
-
-            const matchesYear = selectedYear === 'all' || pub.year === selectedYear;
-            const matchesType = selectedType === 'all' || pub.type === selectedType;
-
-            return matchesSearch && matchesYear && matchesType;
-        });
-    }, [publications, searchQuery, selectedYear, selectedType]);
+    const found = publications.filter(
+        (pub) =>
+            (!year || pub.year === year) &&
+            (!type || pub.type === type) &&
+            [pub.title, pub.journal, pub.conference, ...pub.authors.map((author) => author.name)].some((text) =>
+                text?.toLowerCase().includes(query.trim().toLowerCase())
+            )
+    );
 
     return (
-        <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-        >
-            <div className="mb-8">
-                <h1 className={`${embedded ? "text-2xl" : "text-4xl"} font-serif font-bold text-primary mb-4`}>{config.title}</h1>
-                {config.description && (
-                    <p className={`${embedded ? "text-base" : "text-lg"} text-neutral-600 dark:text-neutral-500 max-w-2xl`}>
-                        {config.description}
-                    </p>
-                )}
+        <motion.div variants={rise} className="min-w-0 lg:col-span-full">
+            <Heading title={config.title} page={!embedded} />
+
+            {/* On the papers' own columns: what to pick on the left, what to look for on the right. */}
+            <div className="mt-8 grid items-center gap-x-12 gap-y-4 md:grid-cols-[2fr_3fr]">
+                <div className="flex flex-wrap gap-x-10 gap-y-1 md:max-lg:gap-x-6">
+                    <Picks id="year" options={years} picked={year} onPick={setYear} />
+                    <Picks id="type" options={types} picked={type} onPick={setType} name={(t) => messages.publications.types[t] || t.replace('-', ' ')} />
+                </div>
+                <label className="relative flex items-center gap-2 text-neutral-500 transition-colors focus-within:text-accent">
+                    <Mark name="search" className="-ml-0.5 size-5 shrink-0" />
+                    <input
+                        type="search"
+                        value={query}
+                        onChange={(e) => setQuery(e.target.value)}
+                        placeholder={messages.publications.searchPlaceholder}
+                        aria-label={messages.publications.searchPlaceholder}
+                        className="w-full bg-transparent py-2 text-primary outline-none placeholder:text-neutral-500"
+                    />
+                    <HandLine className="absolute -bottom-0.5 left-0 w-full" />
+                </label>
             </div>
 
-            {/* Search and Filter Controls */}
-            <div className="mb-8 space-y-4">
-                <div className="flex flex-col sm:flex-row gap-4">
-                    <div className="relative flex-grow">
-                        <MagnifyingGlassIcon className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-neutral-400" />
-                        <input
-                            type="text"
-                            placeholder={messages.publications.searchPlaceholder}
-                            value={searchQuery}
-                            onChange={(e) => setSearchQuery(e.target.value)}
-                            className="w-full pl-10 pr-4 py-2 rounded-lg border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 focus:ring-2 focus:ring-accent focus:border-transparent transition-all duration-200"
-                        />
-                    </div>
-                    <button
-                        onClick={() => setShowFilters(!showFilters)}
-                        className={cn(
-                            "flex items-center justify-center px-4 py-2 rounded-lg border transition-all duration-200",
-                            showFilters
-                                ? "bg-accent text-background border-accent"
-                                : "bg-white dark:bg-neutral-900 border-neutral-200 dark:border-neutral-800 text-neutral-600 hover:border-accent hover:text-accent"
-                        )}
-                    >
-                        <FunnelIcon className="h-5 w-5 mr-2" />
-                        {messages.publications.filters}
-                    </button>
-                </div>
-
-                <AnimatePresence>
-                    {showFilters && (
+            {/* The gaps belong to the entries, so they close together with them. */}
+            <div className="mt-12 -mb-14">
+                <AnimatePresence initial={false}>
+                    {found.map((pub) => (
                         <motion.div
-                            initial={{ opacity: 0, height: 0 }}
-                            animate={{ opacity: 1, height: 'auto' }}
-                            exit={{ opacity: 0, height: 0 }}
-                            className="overflow-hidden"
+                            key={pub.id}
+                            // Named, not inline: an entry that comes back also has to tell its hand lines to draw themselves.
+                            variants={{ hidden: { height: 0, opacity: 0 }, shown: { height: 'auto', opacity: 1 } }}
+                            initial="hidden"
+                            animate="shown"
+                            exit={{ height: 0, opacity: 0 }}
+                            transition={{ duration: 0.3 }}
+                            className="overflow-y-clip"
                         >
-                            <div className="p-4 bg-neutral-50 dark:bg-neutral-800/50 rounded-lg border border-neutral-200 dark:border-neutral-800 flex flex-wrap gap-6">
-                                {/* Year Filter */}
-                                <div className="space-y-2">
-                                    <label className="text-sm font-medium text-neutral-700 flex items-center">
-                                        <CalendarIcon className="h-4 w-4 mr-1" /> {messages.publications.year}
-                                    </label>
-                                    <div className="flex flex-wrap gap-2">
-                                        <button
-                                            onClick={() => setSelectedYear('all')}
-                                            className={cn(
-                                                "px-3 py-1 text-xs rounded-full transition-colors",
-                                                selectedYear === 'all'
-                                                    ? "bg-accent text-background"
-                                                    : "bg-white dark:bg-neutral-800 text-neutral-600 hover:bg-neutral-100 dark:hover:bg-neutral-200"
-                                            )}
-                                        >
-                                            {messages.common.all}
-                                        </button>
-                                        {years.map(year => (
-                                            <button
-                                                key={year}
-                                                onClick={() => setSelectedYear(year)}
-                                                className={cn(
-                                                    "px-3 py-1 text-xs rounded-full transition-colors",
-                                                    selectedYear === year
-                                                        ? "bg-accent text-background"
-                                                        : "bg-white dark:bg-neutral-800 text-neutral-600 hover:bg-neutral-100 dark:hover:bg-neutral-200"
-                                                )}
-                                            >
-                                                {year}
-                                            </button>
-                                        ))}
-                                    </div>
-                                </div>
-
-                                {/* Type Filter */}
-                                <div className="space-y-2">
-                                    <label className="text-sm font-medium text-neutral-700 flex items-center">
-                                        <BookOpenIcon className="h-4 w-4 mr-1" /> {messages.publications.type}
-                                    </label>
-                                    <div className="flex flex-wrap gap-2">
-                                        <button
-                                            onClick={() => setSelectedType('all')}
-                                            className={cn(
-                                                "px-3 py-1 text-xs rounded-full transition-colors",
-                                                selectedType === 'all'
-                                                    ? "bg-accent text-background"
-                                                    : "bg-white dark:bg-neutral-800 text-neutral-600 hover:bg-neutral-100 dark:hover:bg-neutral-200"
-                                            )}
-                                        >
-                                            {messages.common.all}
-                                        </button>
-                                        {types.map(type => (
-                                            <button
-                                                key={type}
-                                                onClick={() => setSelectedType(type)}
-                                                className={cn(
-                                                    "px-3 py-1 text-xs rounded-full capitalize transition-colors",
-                                                    selectedType === type
-                                                        ? "bg-accent text-background"
-                                                        : "bg-white dark:bg-neutral-800 text-neutral-600 hover:bg-neutral-100 dark:hover:bg-neutral-200"
-                                                )}
-                                            >
-                                                {type.replace('-', ' ')}
-                                            </button>
-                                        ))}
-                                    </div>
-                                </div>
+                            <div className="pb-14">
+                                <PublicationCard publication={pub} />
                             </div>
+                        </motion.div>
+                    ))}
+                    {found.length === 0 && (
+                        <motion.div
+                            key="none"
+                            variants={{ hidden: { opacity: 0 }, shown: { opacity: 1, transition: { delay: 0.3 } } }}
+                            initial="hidden"
+                            animate="shown"
+                            exit={{ opacity: 0, transition: { duration: 0 } }}
+                            className="flex items-center gap-10 pt-16 pb-14 sm:pl-[12%]"
+                        >
+                            <BearSheet className="w-36 shrink-0" />
+                            <p role="status" className="font-serif text-xl">{messages.publications.noResults}</p>
                         </motion.div>
                     )}
                 </AnimatePresence>
             </div>
-
-            {/* Publications Grid */}
-            <div className="space-y-6">
-                {filteredPublications.length === 0 ? (
-                    <div className="text-center py-12 text-neutral-500">
-                        {messages.publications.noResults}
-                    </div>
-                ) : (
-                    filteredPublications.map((pub, index) => (
-                        <PublicationCard key={pub.id} publication={pub} embedded={embedded} index={index} />
-                    ))
-                )}
-            </div>
         </motion.div>
+    );
+}
+
+interface PicksProps<T> {
+    id: string;
+    options: T[];
+    picked?: T;
+    onPick: (option?: T) => void;
+    name?: (option: T) => string;
+}
+
+/** Words to filter by. The chosen one is underlined, like the current page in the navigation; again on it lets it go. */
+function Picks<T extends string | number>({ id, options, picked, onPick, name = String }: PicksProps<T>) {
+    if (options.length < 2) return null;
+    return (
+        <div className="flex gap-x-5 md:max-lg:gap-x-3">
+            {options.map((option) => (
+                <button
+                    key={option}
+                    type="button"
+                    aria-pressed={option === picked}
+                    onClick={() => onPick(option === picked ? undefined : option)}
+                    className="relative cursor-pointer py-2 text-neutral-600 tabular-nums transition-colors first-letter:uppercase hover:text-primary aria-pressed:text-primary"
+                >
+                    {name(option)}
+                    {option === picked && (
+                        <motion.span
+                            layoutId={`picked-${id}`}
+                            className="absolute inset-x-0 bottom-1 h-0.5 rounded-full bg-accent"
+                            transition={{ type: 'spring', bounce: 0.2, duration: 0.45 }}
+                        />
+                    )}
+                </button>
+            ))}
+        </div>
     );
 }

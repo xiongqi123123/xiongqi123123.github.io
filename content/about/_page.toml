@@ -1,6 +1,11 @@
 type = "about"
 title = { en = "About", zh = "关于我" }
 
+# 首页大字。*星号* 之间的词下面会画一道蜡笔线
+[profile]
+greeting = { en = "Hi, I'm Qi Xiong.", zh = "你好，我是熊旗。" }
+headline = { en = "I work on machines that *see* before they act.", zh = "让机器先*看清*世界，再从容行动。" }
+
 [profile.research_interests]
 en = ["End-to-End Autonomous Driving", "Robotics", "Computer Vision"]
 zh = ["端到端自动驾驶", "机器人学", "计算机视觉"]

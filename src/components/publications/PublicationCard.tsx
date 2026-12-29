@@ -1,30 +1,31 @@
 'use client';
 
 import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { flushSync } from 'react-dom';
+import { motion, AnimatePresence, useAnimate } from 'framer-motion';
 import Image from 'next/image';
-import {
-    BookOpenIcon,
-    ClipboardDocumentIcon,
-    DocumentTextIcon,
-    DocumentArrowDownIcon
-} from '@heroicons/react/24/outline';
+import { Check, Copy } from 'lucide-react';
 import { Publication } from '@/types/publication';
 import { cn } from '@/lib/utils';
 import { resolveAssetPath } from '@/lib/assetPath';
 import { useMessages } from '@/lib/i18n/useMessages';
+import { HandLine, serif, slip } from '@/components/ui/drawn';
+import { Mark, type MarkName } from '@/components/ui/marks';
 import FormattedBibTeXText from './FormattedBibTeXText';
 
-interface PublicationCardProps {
-    publication: Publication;
-    embedded?: boolean;
-    index?: number;
-}
+const action = (label: string) =>
+    cn('group flex cursor-pointer items-center gap-1.5 whitespace-nowrap transition-colors hover:text-accent aria-expanded:text-accent', serif(label));
 
-export default function PublicationCard({ publication: pub, embedded = false, index = 0 }: PublicationCardProps) {
+// An abstract that does not fit shows whole lines only, and its last line trails off to the right.
+const trailingOff =
+    'max-md:line-clamp-5 md:overflow-hidden md:[mask:linear-gradient(#000_0_0)_top/100%_calc(100%-1lh)_no-repeat,linear-gradient(to_right,#000_55%,transparent)_bottom/100%_1lh_no-repeat]';
+
+export default function PublicationCard({ publication: pub }: { publication: Publication }) {
     const messages = useMessages();
-    const [expandedBibtex, setExpandedBibtex] = useState(false);
-    const [expandedAbstract, setExpandedAbstract] = useState(false);
+    const [abstractOpen, setAbstractOpen] = useState(false);
+    const [bibtexOpen, setBibtexOpen] = useState(false);
+    const [column, animate] = useAnimate<HTMLDivElement>();
+    const [copied, setCopied] = useState(false);
 
     // Assets of a publication live in `content/publications/<citation key>/`, mirrored to
     // `/assets/publications/<citation key>/`. Absolute paths and external URLs pass through
@@ -33,169 +34,140 @@ export default function PublicationCard({ publication: pub, embedded = false, in
     // shipping a broken image.
     const assetScope = `publications/${pub.id}`;
     const previewSrc = resolveAssetPath(pub.preview, assetScope);
-    const pdfHref = resolveAssetPath(pub.pdfUrl, assetScope);
+    const links: { mark: MarkName; label: string; href?: string | null }[] = [
+        { mark: 'page', label: 'PDF', href: resolveAssetPath(pub.pdfUrl, assetScope) },
+        { mark: 'code', label: messages.publications.code, href: pub.code },
+        { mark: 'link', label: 'DOI', href: pub.doi && `https://doi.org/${pub.doi}` },
+    ];
+
+    // The column has its closed and its open height from CSS; this only glides between the two.
+    const toggleAbstract = async () => {
+        const from = column.current.offsetHeight;
+        flushSync(() => setAbstractOpen(!abstractOpen));
+        column.current.style.height = '';
+        await animate(column.current, { height: [from, column.current.offsetHeight] }, { duration: 0.35 });
+        column.current.style.height = '';
+    };
+
+    const copy = async () => {
+        await navigator.clipboard.writeText(pub.bibtex || '');
+        setCopied(true);
+        setTimeout(() => setCopied(false), 1500);
+    };
 
     return (
-        <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, delay: 0.1 * index }}
-            className="bg-white dark:bg-neutral-900 p-6 rounded-xl shadow-sm border border-neutral-200 dark:border-neutral-800 hover:shadow-md transition-all duration-200"
-        >
-            {/* Row 1 — the title always spans the full card width, so a long title wraps
-                across the whole card instead of being squeezed beside the preview image. */}
-            <h3 className={`${embedded ? "text-lg" : "text-xl"} font-semibold text-primary mb-4 leading-tight`}>
-                <FormattedBibTeXText nodes={pub.titleNodes} fallback={pub.title} />
-            </h3>
+        // With a figure the entry is one fixed height, its links level with the figure's bottom edge; opening something lets it grow.
+        // Without one the text takes the whole width and is as tall as it needs to be.
+        <article className={cn('grid items-start gap-x-12 gap-y-6', previewSrc && 'md:grid-cols-[2fr_3fr]')}>
+            {previewSrc && (
+                <div className={cn(slip, 'md:h-80 dark:p-3')}>
+                    <Image
+                        src={previewSrc}
+                        alt=""
+                        width={800}
+                        height={700}
+                        className="h-auto w-full object-contain object-left mix-blend-multiply md:h-full"
+                    />
+                </div>
+            )}
 
-            {/* Row 2 — preview on the left (1/3), everything else on the right. */}
-            <div className="flex flex-col md:flex-row gap-6">
-                {previewSrc && (
-                    <div className="w-full md:w-1/3 flex-shrink-0">
-                        <div className="aspect-video md:aspect-[4/3] relative rounded-lg overflow-hidden bg-neutral-100 dark:bg-neutral-800">
-                            <Image
-                                src={previewSrc}
-                                alt={pub.title}
-                                fill
-                                className="object-contain p-1"
-                                sizes="(max-width: 768px) 100vw, 33vw"
-                            />
-                        </div>
-                    </div>
-                )}
-                {/* min-w-0 lets long unbreakable strings (DOIs, URLs) wrap instead of
-                    stretching this flex child past the card. */}
-                <div className="flex-1 min-w-0">
-                    <p className={`${embedded ? "text-sm" : "text-base"} text-neutral-600 mb-2`}>
+            {/* min-w-0 lets long unbreakable strings (DOIs, URLs) wrap instead of
+                stretching this grid child past the page. */}
+            <div className="min-w-0">
+                <div ref={column} className={cn('flex flex-col', previewSrc && (abstractOpen ? 'md:min-h-80' : 'md:h-80'))}>
+                    <h3 className="font-serif text-2xl leading-snug font-medium text-balance md:max-lg:text-xl">
+                        <FormattedBibTeXText nodes={pub.titleNodes} fallback={pub.title} />
+                    </h3>
+                    <p className="mt-2.5 text-neutral-600">
                         {pub.authors.map((author, idx) => (
                             <span key={idx}>
-                                <span className={`${author.isHighlighted ? 'font-semibold text-accent' : ''} ${author.isCoAuthor ? `underline underline-offset-4 ${author.isHighlighted ? 'decoration-accent' : 'decoration-neutral-400'}` : ''}`}>
+                                <span
+                                    className={cn(
+                                        author.isHighlighted && 'font-medium text-primary',
+                                        author.isCoAuthor && 'underline decoration-neutral-400 underline-offset-4'
+                                    )}
+                                >
                                     {author.name}
                                 </span>
-                                {author.isCorresponding && (
-                                    <sup className={`ml-0 ${author.isHighlighted ? 'text-accent' : 'text-neutral-600'}`}>†</sup>
-                                )}
+                                {author.isCorresponding && <sup>†</sup>}
                                 {idx < pub.authors.length - 1 && ', '}
                             </span>
                         ))}
                     </p>
-                    <p className="text-sm font-medium text-neutral-800 dark:text-neutral-600 mb-3">
-                        {pub.journal || pub.conference || pub.type.replace('-', ' ')} {pub.year}
+                    <p className="mt-0.5 text-neutral-600">
+                        <span className="font-serif text-[1.05em] text-primary italic">
+                            {pub.journal || pub.conference || pub.type.replace('-', ' ')}
+                        </span>
+                        , {pub.year}
                     </p>
 
-                    {pub.description && (
-                        <p className="text-sm text-neutral-600 dark:text-neutral-500 mb-4 line-clamp-3">
-                            {pub.description}
+                    <div className="mt-3 min-h-0 flex-1 overflow-hidden">
+                        <p
+                            className={cn(
+                                'text-[15px] leading-[1.65] text-neutral-700',
+                                pub.abstract && !abstractOpen && [trailingOff, previewSrc ? 'md:max-h-[round(down,100%,1lh)]' : 'md:max-h-[4lh]']
+                            )}
+                        >
+                            {pub.abstract || pub.description}
                         </p>
-                    )}
+                    </div>
 
-                    <div className="flex flex-wrap gap-2">
-                        {pub.doi && (
-                            <a
-                                href={`https://doi.org/${pub.doi}`}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex items-center px-3 py-1 rounded-md text-xs font-medium bg-neutral-100 dark:bg-neutral-800 text-neutral-700 hover:bg-accent hover:text-background transition-colors"
-                            >
-                                DOI
-                            </a>
-                        )}
-                        {pub.code && (
-                            <a
-                                href={pub.code}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex items-center px-3 py-1 rounded-md text-xs font-medium bg-neutral-100 dark:bg-neutral-800 text-neutral-700 hover:bg-accent hover:text-background transition-colors"
-                            >
-                                {messages.publications.code}
-                            </a>
-                        )}
-                        {pdfHref && (
-                            <a
-                                href={pdfHref}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex items-center px-3 py-1 rounded-md text-xs font-medium bg-neutral-100 dark:bg-neutral-800 text-neutral-700 hover:bg-accent hover:text-background transition-colors"
-                            >
-                                <DocumentArrowDownIcon className="h-3 w-3 mr-1.5" />
-                                PDF
-                            </a>
-                        )}
-                        {pub.abstract && (
-                            <button
-                                onClick={() => setExpandedAbstract(!expandedAbstract)}
-                                className={cn(
-                                    "inline-flex items-center px-3 py-1 rounded-md text-xs font-medium transition-colors",
-                                    expandedAbstract
-                                        ? "bg-accent text-background"
-                                        : "bg-neutral-100 dark:bg-neutral-800 text-neutral-700 hover:bg-accent hover:text-background"
-                                )}
-                            >
-                                <DocumentTextIcon className="h-3 w-3 mr-1.5" />
-                                {messages.publications.abstract}
-                            </button>
-                        )}
-                        {pub.bibtex && (
-                            <button
-                                onClick={() => setExpandedBibtex(!expandedBibtex)}
-                                className={cn(
-                                    "inline-flex items-center px-3 py-1 rounded-md text-xs font-medium transition-colors",
-                                    expandedBibtex
-                                        ? "bg-accent text-background"
-                                        : "bg-neutral-100 dark:bg-neutral-800 text-neutral-700 hover:bg-accent hover:text-background"
-                                )}
-                            >
-                                <BookOpenIcon className="h-3 w-3 mr-1.5" />
-                                {messages.publications.bibtex}
-                            </button>
-                        )}
+                    <HandLine className="mt-4 block w-full shrink-0 text-neutral-300" />
+                    {/* A mark in front leads away from the page; a caret behind opens something right here. */}
+                    <div className="mt-3 flex shrink-0 flex-wrap justify-between gap-x-4 gap-y-3">
+                        {/* Pulled out by the margin inside a mark, so its ink starts on the text's left edge. */}
+                        <div className="-ml-0.5 flex gap-x-4 lg:gap-x-6">
+                            {links.filter(({ href }) => href).map(({ mark, label, href }) => (
+                                <a key={label} href={href!} target="_blank" rel="noopener noreferrer" className={action(label)}>
+                                    <Mark name={mark} className="size-5" />
+                                    {label}
+                                </a>
+                            ))}
+                        </div>
+                        <div className="-mr-[3px] flex gap-x-4 lg:gap-x-6">
+                            {pub.abstract && (
+                                <Toggle label={messages.publications.abstract} open={abstractOpen} onClick={toggleAbstract} />
+                            )}
+                            {pub.bibtex && (
+                                <Toggle label={messages.publications.bibtex} open={bibtexOpen} onClick={() => setBibtexOpen(!bibtexOpen)} />
+                            )}
+                        </div>
                     </div>
                 </div>
-            </div>
 
-            {/* Row 3 — abstract and BibTeX expand across the full card. Both are long-form
-                (BibTeX is monospace and wide), so the 2/3 column would needlessly cramp them. */}
-            <AnimatePresence>
-                {expandedAbstract && pub.abstract ? (
-                    <motion.div
-                        key="abstract"
-                        initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: 'auto' }}
-                        exit={{ opacity: 0, height: 0 }}
-                        className="overflow-hidden mt-4"
-                    >
-                        <div className="bg-neutral-50 dark:bg-neutral-800 rounded-lg p-4 border border-neutral-200">
-                            <p className="text-sm text-neutral-600 dark:text-neutral-500 leading-relaxed">
-                                {pub.abstract}
-                            </p>
-                        </div>
-                    </motion.div>
-                ) : null}
-                {expandedBibtex && pub.bibtex ? (
-                    <motion.div
-                        key="bibtex"
-                        initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: 'auto' }}
-                        exit={{ opacity: 0, height: 0 }}
-                        className="overflow-hidden mt-4"
-                    >
-                        <div className="relative bg-neutral-50 dark:bg-neutral-800 rounded-lg p-4 border border-neutral-200">
-                            <pre className="text-xs text-neutral-600 dark:text-neutral-500 overflow-x-auto whitespace-pre-wrap font-mono">
-                                {pub.bibtex}
-                            </pre>
-                            <button
-                                onClick={() => {
-                                    navigator.clipboard.writeText(pub.bibtex || '');
-                                }}
-                                className="absolute top-2 right-2 p-1.5 rounded-md bg-white dark:bg-neutral-200 text-neutral-500 hover:text-accent shadow-sm border border-neutral-200 transition-colors"
-                                title={messages.common.copyToClipboard}
-                            >
-                                <ClipboardDocumentIcon className="h-4 w-4" />
-                            </button>
-                        </div>
-                    </motion.div>
-                ) : null}
-            </AnimatePresence>
-        </motion.div>
+                <AnimatePresence initial={false}>
+                    {bibtexOpen && (
+                        <motion.div
+                            initial={{ opacity: 0, height: 0 }}
+                            animate={{ opacity: 1, height: 'auto' }}
+                            exit={{ opacity: 0, height: 0 }}
+                            transition={{ duration: 0.3 }}
+                            className="overflow-hidden"
+                        >
+                            <div className="relative mt-4 rounded-lg bg-neutral-100 p-4 pr-12">
+                                <pre className="font-mono text-xs leading-relaxed whitespace-pre-wrap text-neutral-700">{pub.bibtex}</pre>
+                                <button
+                                    type="button"
+                                    onClick={copy}
+                                    className="absolute top-3 right-3 cursor-pointer p-1 text-neutral-500 transition-colors hover:text-accent"
+                                    aria-label={messages.common.copyToClipboard}
+                                >
+                                    {copied ? <Check className="size-4" /> : <Copy className="size-4" />}
+                                </button>
+                            </div>
+                        </motion.div>
+                    )}
+                </AnimatePresence>
+            </div>
+        </article>
+    );
+}
+
+function Toggle({ label, open, onClick }: { label: string; open: boolean; onClick: () => void }) {
+    return (
+        <button type="button" aria-expanded={open} onClick={onClick} className={action(label)}>
+            {label}
+            <Mark name="caret" className="size-4 transition-transform duration-300 group-aria-expanded:rotate-180" />
+        </button>
     );
 }

@@ -1,5 +1,6 @@
 'use client';
 
+import { motion } from 'framer-motion';
 import PublicationsList from '@/components/publications/PublicationsList';
 import TextPage from '@/components/pages/TextPage';
 import CardPage from '@/components/pages/CardPage';
@@ -12,6 +13,7 @@ import {
   ProjectPageConfig,
 } from '@/types/page';
 import { useLocaleStore } from '@/lib/stores/localeStore';
+import { inTurn } from '@/components/ui/drawn';
 
 export type DynamicPageLocaleData =
   | { type: 'publication'; config: PublicationPageConfig; publications: Publication[] }
@@ -34,7 +36,7 @@ export default function DynamicPageClient({ dataByLocale, defaultLocale }: Dynam
   }
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <motion.div variants={inTurn} initial="hidden" animate="shown" className="mx-auto max-w-6xl px-4 pt-10 pb-24 sm:px-6 lg:px-8">
       {pageData.type === 'publication' && (
         <PublicationsList config={pageData.config} publications={pageData.publications} />
       )}
@@ -47,6 +49,6 @@ export default function DynamicPageClient({ dataByLocale, defaultLocale }: Dynam
       {pageData.type === 'project' && (
         <ProjectsList config={pageData.config} />
       )}
-    </div>
+    </motion.div>
   );
 }

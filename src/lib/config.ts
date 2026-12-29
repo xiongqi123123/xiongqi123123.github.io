@@ -22,11 +22,9 @@ export interface SiteConfig {
   };
   author: {
     name: string;
-    title: string;
-    institution: string;
     avatar: string;
-    /** Extra roles rendered under `institution`, one line each. */
-    affiliations?: string[];
+    /** `drawing` names one of the pictures in `drawings` (src/components/ui/marks.tsx). */
+    roles: Array<{ place: string; role: string; drawing: string }>;
   };
   social: {
     email?: string;
@@ -36,11 +34,9 @@ export interface SiteConfig {
     google_scholar?: string;
     orcid?: string;
     github?: string;
-    linkedin?: string;
     [key: string]: string | string[] | undefined;
   };
   features: {
-    enable_likes: boolean;
     enable_one_page_mode?: boolean;
   };
   navigation: Array<{
@@ -226,14 +222,15 @@ function buildSiteConfig(raw: RawConfig, ctx: LocaleContext): SiteConfig {
     },
     author: {
       name: localizedString(rawAuthor.name, ctx) ?? '',
-      title: localizedString(rawAuthor.title, ctx) ?? '',
-      institution: localizedString(rawAuthor.institution, ctx) ?? '',
       avatar: asString(rawAuthor.avatar) ?? '',
-      affiliations: asStringArray(resolveLocalized(rawAuthor.affiliations as LocalizedValue<unknown>, ctx)),
+      roles: (Array.isArray(rawAuthor.roles) ? rawAuthor.roles : []).filter(isPlainRecord).map((item) => ({
+        place: localizedString(item.place, ctx) ?? '',
+        role: localizedString(item.role, ctx) ?? '',
+        drawing: asString(item.drawing) ?? '',
+      })),
     },
     social: buildSocial(record(raw.social), ctx),
     features: {
-      enable_likes: rawFeatures.enable_likes === true,
       enable_one_page_mode: rawFeatures.enable_one_page_mode === true,
     },
     navigation: buildNavigation(raw.navigation, ctx),

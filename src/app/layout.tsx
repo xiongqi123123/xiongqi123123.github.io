@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
+import '@fontsource-variable/instrument-sans/wght.css';
 import '@fontsource-variable/newsreader/wght.css';
+import '@fontsource-variable/newsreader/wght-italic.css';
 import './globals.css';
 import Navigation from '@/components/layout/Navigation';
 import Footer from '@/components/layout/Footer';
@@ -42,7 +44,7 @@ export async function generateMetadata(): Promise<Metadata> {
       template: `%s | ${config.site.title}`,
     },
     description: config.site.description,
-    keywords: [config.author.name, config.author.institution, ...(about?.profile?.research_interests ?? [])],
+    keywords: [config.author.name, ...config.author.roles.map((r) => r.place), ...(about?.profile?.research_interests ?? [])],
     authors: [{ name: config.author.name }],
     creator: config.author.name,
     publisher: config.author.name,
@@ -193,7 +195,7 @@ export default function RootLayout({
               itemsByLocale={navigationByLocale}
               siteTitleByLocale={siteTitleByLocale}
             />
-            <main className="min-h-screen pt-16 lg:pt-20">
+            <main className="min-h-screen overflow-x-clip pt-16">
               {children}
             </main>
             <Footer

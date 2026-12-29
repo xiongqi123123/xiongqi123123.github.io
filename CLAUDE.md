@@ -44,7 +44,7 @@ content/<页面>/<条目 id>/
 
 | 事实 | 存在于 | 说明 |
 |---|---|---|
-| 论文 / 奖项 / 服务 / 实习 | `content/<页面>/<条目>/` **+** `content/cv/cv.en.md` **+** `cv.zh.md` **+** `README.md` **+** `README_cn.md` | CV 和 README 都是人工誊写的, 不从 content/ 生成。**论文例外: CV 只放代表作 (`selected={true}` 的那几篇), README 放全部** |
+| 论文 / 奖项 (在 `content/<页面>/<条目>/`), 服务 / 实习 (只在 CV) | 条目文件夹 **+** `content/cv/cv.en.md` **+** `cv.zh.md` **+** `README.md` **+** `README_cn.md` | CV 和 README 都是人工誊写的, 不从 content/ 生成。**论文例外: CV 只放代表作 (`selected={true}` 的那几篇), README 放全部** |
 | 动态 (News) | `content/about/news.toml` **+** `README.md` **+** `README_cn.md` | 同上 |
 | bio 正文 | `content/about/bio.en.md` / `bio.zh.md` **+** 两份 README 的"关于我" | 同上 |
 | 站点更新日期 | `content/config.toml` 的 `last_updated` | 手写, 改完内容记得同步 |
@@ -91,13 +91,21 @@ content/<页面>/<条目 id>/
 
 | 页面 | 组件 |
 |---|---|
-| 首页左栏 (头像/姓名/身份/联系方式/研究兴趣) | `src/components/home/Profile.tsx` |
-| 论文卡片 | `src/components/publications/PublicationCard.tsx` |
-| 开源项目卡片 | `src/components/projects/ProjectCard.tsx` |
-| 奖项/服务卡片 | `src/components/pages/CardPage.tsx` |
+| 首页顶部 (大字/身份/联系方式) | `src/components/home/Hero.tsx` |
+| 手绘头像、放大镜和扒在上沿的小熊 | `src/components/home/Portrait.tsx` |
+| 手绘线、区块标题、蜡笔下划线、进场动效 | `src/components/ui/drawn.tsx` |
+| 小熊的几个姿态 | `src/components/ui/Bear.tsx` |
+| 手绘小图标、各家标志和大雁塔的手绘版 | `src/components/ui/marks.tsx` |
+| 首页的开源项目 | `src/components/home/SelectedProjects.tsx` |
+| 论文条目 | `src/components/publications/PublicationCard.tsx` |
+| 开源项目页 | `src/components/projects/ProjectsList.tsx` |
+| 奖项页 | `src/components/pages/CardPage.tsx` |
+| 奖项页和首页开源项目共用的小格子 | `src/components/ui/Tile.tsx` |
+| 简历 | `src/components/pages/TextPage.tsx` |
+| 404 | `src/app/not-found.tsx` + `src/components/pages/NotFoundPage.tsx` |
 | 动态 | `src/components/home/News.tsx` |
 
-论文卡片和项目卡片是**两套独立布局**: 论文是"标题独占首行 + 左图 1/3 + 右信息", 项目是"64px 图标与标题同行 + 正文满宽"。改一个不会影响另一个。
+**全站共用一套对齐**: 论文、开源项目、简历都是 `md:grid-cols-[2fr_3fr] gap-x-12`, 右栏起点是同一条竖线; 日期一律靠右; 小格子 (`Tile`) 用 subgrid 让图、标题、简介、底行逐行对齐。改其中一页的列宽要三页一起改。
 
 ---
 
@@ -107,10 +115,11 @@ content/<页面>/<条目 id>/
 - **BibTeX 自定义字段名必须全小写**。写成 `Preview` / `PDF` 会被解析器**完全忽略**, 且不出现在页面 BibTeX 框里 (双重隐身)。校验器会拦。
 - **`%` 在 `.bib` 条目内部不是注释**。要写注释就放在 `@article{` 之前 (条目外的文本 BibTeX 一律忽略)。
 - **资源文件名**: ASCII 且无空格, 大小写可混用 (`MarginAD.pdf` 合法)。**目录名仍须全小写**, 因为它就是 URL 路径段。
-- **`position: sticky` 要落在 grid 单元格上并配 `self-start`**。放在被 framer-motion 接管的内层 `motion.div` 上不生效: 一是 transform 干扰, 二是 grid 默认 `align-items: stretch` 把单元格拉满高度, 元素没有可移动余量。首页左栏就是这么修的。**但这个格子上不能再加 `overflow-y-auto`** (曾经为了“侧栏比视口高时内部滚动”加过): overflow 一轴非 visible 会连带另一轴, 格子变成裁剪容器, 联系方式 tooltip 向左溢出的部分会被切掉。现在是用 `useFitsViewport` 量高度, 塞不下就不 sticky。
+- **`position: sticky` 要落在 grid 单元格上并配 `self-start`**。放在被 framer-motion 接管的内层 `motion.div` 上不生效: 一是 transform 干扰, 二是 grid 默认 `align-items: stretch` 把单元格拉满高度, 元素没有可移动余量。目前全站没有用到 sticky。
 - **`Cannot find module for page: /_not-found`** 这类构建报错是 Next 15.3.3 的 `.next` 缓存问题, **不是代码错误**。`rm -rf .next` 后重建即可。偶发, 已遇到两次。
 - **推 `main` 就会自动部署** (`.github/workflows/deploy.yml` 的 push 触发已启用, 见 ec6cae9), `workflow_dispatch` 只是"内容没变但想重新部署"时的备用入口。"改了内容线上没变"先去 GitHub Actions 看那次 run 有没有挂。
 - **图片要先压好再放进 `content/`**。`images.unoptimized: true`, 浏览器下的就是原图。现有图片都是 WebP, 规格见 `docs/content-structure.md` 第 7 节。
+- **换头像照片要重画线稿**: `Portrait.tsx` 里的 `Sketch` 是照着 `content/site/avatar.webp` 一笔笔描的, 镜片里露出的是照片。只换照片, 两边就对不上了。
 - **star 数是部署时拉的**: `scripts/update-stars.mjs` 改写 runner 上的 `entry.toml`, 不提交回仓库。`deploy.yml` 每天定时跑一次; 仓库 60 天没有活动时 GitHub 会停掉定时任务, 去 Actions 页面重新启用。
 - **深色模式的灰阶 50–700 已经反转**, 组件里直接写 `text-neutral-700` 就行。再写 `dark:text-neutral-300/400` 会反转两次, 变成深底深字。
 

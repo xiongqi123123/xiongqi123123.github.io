@@ -2,6 +2,7 @@ import { getConfig } from '@/lib/config';
 import { getMarkdownContent, getBibtexContent, getTomlContent, getPageConfig, getCardItems } from '@/lib/content';
 import { parseBibTeX } from '@/lib/bibtexParser';
 import HomePageClient, { type HomePageLocaleData } from '@/components/home/HomePageClient';
+import type { HeroText } from '@/components/home/Hero';
 import { Publication } from '@/types/publication';
 import { BasePageConfig, PublicationPageConfig, TextPageConfig, CardPageConfig, ProjectPageConfig, CardItem } from '@/types/page';
 import { getRuntimeI18nConfig } from '@/lib/i18n/config';
@@ -77,8 +78,7 @@ function loadPageDataForLocale(locale: string | undefined): HomePageLocaleData {
   const localeConfig = getConfig(locale);
   const enableOnePageMode = localeConfig.features.enable_one_page_mode;
 
-  const aboutConfig = getPageConfig<{ profile?: { research_interests?: string[] }; sections?: SectionConfig[] }>('about', locale);
-  const researchInterests = aboutConfig?.profile?.research_interests;
+  const aboutConfig = getPageConfig<{ profile?: HeroText; sections?: SectionConfig[] }>('about', locale);
 
   let pagesToShow: PageData[] = [];
 
@@ -150,9 +150,8 @@ function loadPageDataForLocale(locale: string | undefined): HomePageLocaleData {
   return {
     author: localeConfig.author,
     social: localeConfig.social,
-    features: localeConfig.features,
     enableOnePageMode,
-    researchInterests,
+    hero: aboutConfig?.profile ?? {},
     pagesToShow,
   };
 }

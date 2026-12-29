@@ -1,6 +1,7 @@
+import type { PublicationType } from '@/types/publication';
+
 export interface LocaleMessages {
   common: {
-    all: string;
     copyToClipboard: string;
   };
   navigation: {
@@ -14,17 +15,9 @@ export interface LocaleMessages {
     cycleTheme: string;
   };
   profile: {
-    email: string;
-    location: string;
-    workAddress: string;
-    click: string;
-    googleMap: string;
-    send: string;
-    sendEmail: string;
-    researchInterests: string;
-    like: string;
-    liked: string;
-    thanks: string;
+    /** What clicking the bear does, for screen readers, and what it answers. */
+    sayHi: string;
+    hi: string;
   };
   home: {
     about: string;
@@ -34,20 +27,23 @@ export interface LocaleMessages {
     viewAll: string;
   };
   projects: {
-    details: string;
     repository: string;
     stars: string;
     noResults: string;
   };
   publications: {
     searchPlaceholder: string;
-    filters: string;
-    year: string;
-    type: string;
+    /** Publication types to filter by; one without a word here shows its own name. */
+    types: Partial<Record<PublicationType, string>>;
     noResults: string;
     abstract: string;
     bibtex: string;
     code: string;
+  };
+  notFound: {
+    /** Words between asterisks get a crayon stroke. */
+    headline: string;
+    home: string;
   };
   footer: {
     lastUpdated: string;
@@ -57,7 +53,6 @@ export interface LocaleMessages {
 
 const en: LocaleMessages = {
   common: {
-    all: 'All',
     copyToClipboard: 'Copy to clipboard',
   },
   navigation: {
@@ -71,17 +66,8 @@ const en: LocaleMessages = {
     cycleTheme: 'Click to cycle theme',
   },
   profile: {
-    email: 'Email',
-    location: 'Location',
-    workAddress: 'Work Address',
-    click: 'Click',
-    googleMap: 'Google Map',
-    send: 'Send',
-    sendEmail: 'Send Email',
-    researchInterests: 'Research Interests',
-    like: 'Like',
-    liked: 'Liked',
-    thanks: 'Thanks!',
+    sayHi: 'Say hi to the bear',
+    hi: 'Hi there!',
   },
   home: {
     about: 'About',
@@ -91,20 +77,21 @@ const en: LocaleMessages = {
     viewAll: 'View All',
   },
   projects: {
-    details: 'Details',
     repository: 'Repository',
     stars: 'Stars',
     noResults: 'No projects yet.',
   },
   publications: {
     searchPlaceholder: 'Search publications...',
-    filters: 'Filters',
-    year: 'Year',
-    type: 'Type',
-    noResults: 'No publications found matching your criteria.',
+    types: { journal: 'Journal', conference: 'Conference' },
+    noResults: 'Nothing here by that name.',
     abstract: 'Abstract',
     bibtex: 'BibTeX',
     code: 'Code',
+  },
+  notFound: {
+    headline: 'There is nothing to *see* here.',
+    home: 'Back to the homepage',
   },
   footer: {
     lastUpdated: 'Last updated',
@@ -114,7 +101,6 @@ const en: LocaleMessages = {
 
 const zh: LocaleMessages = {
   common: {
-    all: '全部',
     copyToClipboard: '复制到剪贴板',
   },
   navigation: {
@@ -128,17 +114,8 @@ const zh: LocaleMessages = {
     cycleTheme: '点击切换主题',
   },
   profile: {
-    email: '邮箱',
-    location: '地址',
-    workAddress: '办公地址',
-    click: '点击',
-    googleMap: '谷歌地图',
-    send: '发送',
-    sendEmail: '发送邮件',
-    researchInterests: '研究兴趣',
-    like: '点赞',
-    liked: '已点赞',
-    thanks: '感谢支持！',
+    sayHi: '和小熊打个招呼',
+    hi: '你好呀！',
   },
   home: {
     about: '关于我',
@@ -148,20 +125,21 @@ const zh: LocaleMessages = {
     viewAll: '查看全部',
   },
   projects: {
-    details: '详细介绍',
     repository: '仓库',
     stars: 'Star',
     noResults: '暂无开源项目。',
   },
   publications: {
     searchPlaceholder: '搜索论文...',
-    filters: '筛选',
-    year: '年份',
-    type: '类型',
-    noResults: '没有找到符合条件的论文。',
+    types: { journal: '期刊', conference: '会议' },
+    noResults: '没有找到这样的论文。',
     abstract: '摘要',
     bibtex: 'BibTeX',
     code: '代码',
+  },
+  notFound: {
+    headline: '这里什么也*看不见*。',
+    home: '回到首页',
   },
   footer: {
     lastUpdated: '最近更新',

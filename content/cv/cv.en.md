@@ -1,28 +1,35 @@
 ## Education
 
-**Xidian University**, Master's student, *2026 - Present*
-- Research focus: end-to-end autonomous driving, robotics, and computer vision
-
-**Changsha University of Science & Technology**, Bachelor's degree, *graduated 2026*
+- **Xidian University** *2026 - Present*
+  Master's student. Research focus: end-to-end autonomous driving, robotics, and computer vision
+- **Changsha University of Science & Technology** *Graduated 2026*
+  Bachelor's degree
 
 ## Experience
 
-**Horizon Robotics · D-Robotics**, Intern, *Feb 2025 - Present*
+- **Horizon Robotics · D-Robotics** *Feb 2025 - Present*
+  Intern
 
 ## Publications
 
-- **Mind the Margin: Safety- and Physical-Aware Planning for End-to-End Autonomous Driving**
+- **Mind the Margin: Safety- and Physical-Aware Planning for End-to-End Autonomous Driving** *2026*
   Qi Xiong, Jinlai Zhang, Chuan Hu, Hao Chen, Lin Hu.
-  *IEEE Robotics and Automation Letters (RA-L)*, vol. 11, no. 11, pp. 13421–13428, 2026.
+  *IEEE Robotics and Automation Letters (RA-L)*, vol. 11, no. 11, pp. 13421–13428
 
 ## Awards & Honors
 
-- **MotrixArena S1 Simulation Challenge** — Second Prize (*2026.03*)
-- **National University Student Intelligent Car Race** — National Second Prize (*2024*)
-- **China Robotics and Artificial Intelligence Competition** — National Second Prize (*2024.08*)
-- **RAICOM Robot Developer Competition** — National Second Prize (*2024*)
-- **National Optoelectronic Design Competition for College Students** — National Third Prize (*2024.08*)
+- **MotrixArena S1 Simulation Challenge** *2026.03*
+  Second Prize
+- **National University Student Intelligent Car Race** *2024*
+  National Second Prize
+- **China Robotics and Artificial Intelligence Competition** *2024.08*
+  National Second Prize
+- **RAICOM Robot Developer Competition** *2024*
+  National Second Prize
+- **National Optoelectronic Design Competition for College Students** *2024.08*
+  National Third Prize
 
 ## Academic Services
 
-- Reviewer, *IEEE Internet of Things Journal* (*2026 - Present*)
+- **Reviewer** *2026 - Present*
+  *IEEE Internet of Things Journal*, reviewing submissions in the Internet of Things area

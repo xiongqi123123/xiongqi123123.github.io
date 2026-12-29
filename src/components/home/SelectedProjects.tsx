@@ -3,8 +3,11 @@
 import { motion } from 'framer-motion';
 import Link from 'next/link';
 import { CardItem } from '@/types/page';
+import { cn } from '@/lib/utils';
 import { useMessages } from '@/lib/i18n/useMessages';
-import ProjectCard from '@/components/projects/ProjectCard';
+import Stars from '@/components/projects/Stars';
+import { Heading, inkLink, rise } from '@/components/ui/drawn';
+import Tile, { tiles } from '@/components/ui/Tile';
 
 interface SelectedProjectsProps {
     projects: CardItem[];
@@ -14,29 +17,22 @@ interface SelectedProjectsProps {
 
 export default function SelectedProjects({ projects, title, enableOnePageMode = false }: SelectedProjectsProps) {
     const messages = useMessages();
-    const resolvedTitle = title || messages.home.selectedProjects;
 
     return (
-        <motion.section
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-        >
-            <div className="flex items-center justify-between mb-4">
-                <h2 className="text-2xl font-serif font-bold text-primary">{resolvedTitle}</h2>
-                <Link
-                    href={enableOnePageMode ? "/#projects" : "/projects"}
-                    prefetch={true}
-                    className="text-accent hover:text-accent-dark text-sm font-medium transition-all duration-200 rounded hover:bg-accent/10 hover:shadow-sm"
-                >
-                    {messages.home.viewAll} →
-                </Link>
-            </div>
-            <div className="space-y-6">
-                {projects.map((project, index) => (
-                    <ProjectCard key={project.id} project={project} embedded={true} index={index} />
+        <motion.section variants={rise} className="min-w-0 lg:col-span-full">
+            <Heading
+                title={title || messages.home.selectedProjects}
+                aside={
+                    <Link href={enableOnePageMode ? '/#projects' : '/projects'} className={inkLink}>
+                        {messages.home.viewAll}
+                    </Link>
+                }
+            />
+            <ul className={cn(tiles, 'mt-7 md:grid-cols-3')}>
+                {projects.map((project) => (
+                    <Tile key={project.id} item={project} href={project.link} frame="logo" foot={<Stars count={project.stars} />} />
                 ))}
-            </div>
+            </ul>
         </motion.section>
     );
 }
