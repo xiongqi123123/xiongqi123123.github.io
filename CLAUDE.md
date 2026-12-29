@@ -13,6 +13,7 @@
 npm run dev      # 开发 (predev 会先跑 sync-assets)
 npm run build    # 构建 (prebuild 会先跑 sync-assets), 产物在 out/
 npm run sync     # 只跑资源同步 + 全量校验, 不构建
+npm run stars    # 从 GitHub 刷新开源项目的 star 数 (部署时自动跑)
 npx tsc --noEmit # 类型检查
 ```
 
@@ -46,7 +47,6 @@ content/<页面>/<条目 id>/
 | 论文 / 奖项 / 服务 / 实习 | `content/<页面>/<条目>/` **+** `content/cv/cv.en.md` **+** `cv.zh.md` **+** `README.md` **+** `README_cn.md` | CV 和 README 都是人工誊写的, 不从 content/ 生成。**论文例外: CV 只放代表作 (`selected={true}` 的那几篇), README 放全部** |
 | 动态 (News) | `content/about/news.toml` **+** `README.md` **+** `README_cn.md` | 同上 |
 | bio 正文 | `content/about/bio.en.md` / `bio.zh.md` **+** 两份 README 的"关于我" | 同上 |
-| 开源项目 star 数 | `content/projects/<id>/entry.toml` 的 `stars` | 手写。README 用的是 shields.io 徽章, 那个实时; 站点是静态导出, 拉不了 |
 | 站点更新日期 | `content/config.toml` 的 `last_updated` | 手写, 改完内容记得同步 |
 | 研究兴趣 | `content/about/_page.toml` 的 `research_interests` **+** 两份 README | 同上 |
 
@@ -110,7 +110,9 @@ content/<页面>/<条目 id>/
 - **`position: sticky` 要落在 grid 单元格上并配 `self-start`**。放在被 framer-motion 接管的内层 `motion.div` 上不生效: 一是 transform 干扰, 二是 grid 默认 `align-items: stretch` 把单元格拉满高度, 元素没有可移动余量。首页左栏就是这么修的。**但这个格子上不能再加 `overflow-y-auto`** (曾经为了“侧栏比视口高时内部滚动”加过): overflow 一轴非 visible 会连带另一轴, 格子变成裁剪容器, 联系方式 tooltip 向左溢出的部分会被切掉。现在是用 `useFitsViewport` 量高度, 塞不下就不 sticky。
 - **`Cannot find module for page: /_not-found`** 这类构建报错是 Next 15.3.3 的 `.next` 缓存问题, **不是代码错误**。`rm -rf .next` 后重建即可。偶发, 已遇到两次。
 - **推 `main` 就会自动部署** (`.github/workflows/deploy.yml` 的 push 触发已启用, 见 ec6cae9), `workflow_dispatch` 只是"内容没变但想重新部署"时的备用入口。"改了内容线上没变"先去 GitHub Actions 看那次 run 有没有挂。
-- **图片没压缩**。`images.unoptimized: true`, 浏览器下的就是原图。`content/site/avatar.png` 1.5 MB 却只渲染 256×256。
+- **图片要先压好再放进 `content/`**。`images.unoptimized: true`, 浏览器下的就是原图。现有图片都是 WebP, 规格见 `docs/content-structure.md` 第 7 节。
+- **star 数是部署时拉的**: `scripts/update-stars.mjs` 改写 runner 上的 `entry.toml`, 不提交回仓库。`deploy.yml` 每天定时跑一次; 仓库 60 天没有活动时 GitHub 会停掉定时任务, 去 Actions 页面重新启用。
+- **深色模式的灰阶 50–700 已经反转**, 组件里直接写 `text-neutral-700` 就行。再写 `dark:text-neutral-300/400` 会反转两次, 变成深底深字。
 
 ---
 

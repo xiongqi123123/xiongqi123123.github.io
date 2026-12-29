@@ -1,6 +1,6 @@
 order = 2
 date = "2024"
-image = "/assets/awards/2024-smart-car/cover.png"
+image = "/assets/awards/2024-smart-car/cover.webp"
 
 title = { en = "National University Student Intelligent Car Race", zh = "全国大学生智能汽车竞赛" }
 subtitle = { en = "National Second Prize", zh = "全国二等奖" }

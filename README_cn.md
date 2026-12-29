@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="content/site/avatar.png" alt="熊旗" width="150" style="border-radius: 12px;"/>
+<img src="content/site/avatar.webp" alt="熊旗" width="150" style="border-radius: 12px;"/>
 
 # 熊旗 (Qi Xiong)
 
@@ -12,7 +12,7 @@
 [![Google Scholar](https://img.shields.io/badge/Google_Scholar-4285F4?logo=googlescholar&logoColor=white)](https://scholar.google.com/citations?user=alkeilYAAAAJ&hl=zh-CN)
 [![ORCID](https://img.shields.io/badge/ORCID-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0009-0000-1212-9053)
 [![GitHub](https://img.shields.io/badge/GitHub-181717?logo=github&logoColor=white)](https://github.com/xiongqi123123)
-[![Email](https://img.shields.io/badge/Email-D14836?logo=gmail&logoColor=white)](mailto:xiongqi@stu.csust.edu.cn)
+[![Email](https://img.shields.io/badge/Email-D14836?logo=gmail&logoColor=white)](mailto:xiongqi@stu.xidian.edu.cn)
 
 </div>
 
@@ -43,7 +43,8 @@
 
 - **Mind the Margin: Safety- and Physical-Aware Planning for End-to-End Autonomous Driving**
   <ins>Qi Xiong</ins>, Jinlai Zhang, Chuan Hu, Hao Chen, Lin Hu.
-  *IEEE Robotics and Automation Letters (RA-L)*，2026。
+  *IEEE Robotics and Automation Letters (RA-L)*，第 11 卷第 11 期，13421–13428 页，2026。
+  [[DOI](https://doi.org/10.1109/LRA.2026.3734856)] [[代码](https://github.com/xiongqi123123/MarginAD)]
 
 - **D²Drive: Training-Free Dynamic Inference for End-to-End Autonomous Driving**
   Junxuan Liu, Bin Hu, Jinlai Zhang, <ins>Qi Xiong</ins>, Lin Hu.

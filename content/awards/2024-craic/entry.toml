@@ -1,6 +1,6 @@
 order = 3
 date = "2024.08"
-image = "/assets/awards/2024-craic/cover.png"
+image = "/assets/awards/2024-craic/cover.webp"
 
 title = { en = "China Robotics and Artificial Intelligence Competition", zh = "中国机器人及人工智能大赛" }
 subtitle = { en = "National Second Prize", zh = "全国二等奖" }

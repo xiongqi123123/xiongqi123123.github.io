@@ -77,7 +77,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
   return {
     title: pageConfig.title,
-    description: pageConfig.description,
+    // Omit when unset, so the site description from the layout still applies.
+    ...(pageConfig.description && { description: pageConfig.description }),
   };
 }
 

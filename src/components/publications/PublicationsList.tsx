@@ -87,7 +87,7 @@ export default function PublicationsList({ config, publications, embedded = fals
                         className={cn(
                             "flex items-center justify-center px-4 py-2 rounded-lg border transition-all duration-200",
                             showFilters
-                                ? "bg-accent text-white border-accent"
+                                ? "bg-accent text-background border-accent"
                                 : "bg-white dark:bg-neutral-900 border-neutral-200 dark:border-neutral-800 text-neutral-600 hover:border-accent hover:text-accent"
                         )}
                     >
@@ -107,7 +107,7 @@ export default function PublicationsList({ config, publications, embedded = fals
                             <div className="p-4 bg-neutral-50 dark:bg-neutral-800/50 rounded-lg border border-neutral-200 dark:border-neutral-800 flex flex-wrap gap-6">
                                 {/* Year Filter */}
                                 <div className="space-y-2">
-                                    <label className="text-sm font-medium text-neutral-700 dark:text-neutral-300 flex items-center">
+                                    <label className="text-sm font-medium text-neutral-700 flex items-center">
                                         <CalendarIcon className="h-4 w-4 mr-1" /> {messages.publications.year}
                                     </label>
                                     <div className="flex flex-wrap gap-2">
@@ -116,8 +116,8 @@ export default function PublicationsList({ config, publications, embedded = fals
                                             className={cn(
                                                 "px-3 py-1 text-xs rounded-full transition-colors",
                                                 selectedYear === 'all'
-                                                    ? "bg-accent text-white"
-                                                    : "bg-white dark:bg-neutral-800 text-neutral-600 hover:bg-neutral-100 dark:hover:bg-neutral-700"
+                                                    ? "bg-accent text-background"
+                                                    : "bg-white dark:bg-neutral-800 text-neutral-600 hover:bg-neutral-100 dark:hover:bg-neutral-200"
                                             )}
                                         >
                                             {messages.common.all}
@@ -129,8 +129,8 @@ export default function PublicationsList({ config, publications, embedded = fals
                                                 className={cn(
                                                     "px-3 py-1 text-xs rounded-full transition-colors",
                                                     selectedYear === year
-                                                        ? "bg-accent text-white"
-                                                        : "bg-white dark:bg-neutral-800 text-neutral-600 hover:bg-neutral-100 dark:hover:bg-neutral-700"
+                                                        ? "bg-accent text-background"
+                                                        : "bg-white dark:bg-neutral-800 text-neutral-600 hover:bg-neutral-100 dark:hover:bg-neutral-200"
                                                 )}
                                             >
                                                 {year}
@@ -141,7 +141,7 @@ export default function PublicationsList({ config, publications, embedded = fals
 
                                 {/* Type Filter */}
                                 <div className="space-y-2">
-                                    <label className="text-sm font-medium text-neutral-700 dark:text-neutral-300 flex items-center">
+                                    <label className="text-sm font-medium text-neutral-700 flex items-center">
                                         <BookOpenIcon className="h-4 w-4 mr-1" /> {messages.publications.type}
                                     </label>
                                     <div className="flex flex-wrap gap-2">
@@ -150,8 +150,8 @@ export default function PublicationsList({ config, publications, embedded = fals
                                             className={cn(
                                                 "px-3 py-1 text-xs rounded-full transition-colors",
                                                 selectedType === 'all'
-                                                    ? "bg-accent text-white"
-                                                    : "bg-white dark:bg-neutral-800 text-neutral-600 hover:bg-neutral-100 dark:hover:bg-neutral-700"
+                                                    ? "bg-accent text-background"
+                                                    : "bg-white dark:bg-neutral-800 text-neutral-600 hover:bg-neutral-100 dark:hover:bg-neutral-200"
                                             )}
                                         >
                                             {messages.common.all}
@@ -163,8 +163,8 @@ export default function PublicationsList({ config, publications, embedded = fals
                                                 className={cn(
                                                     "px-3 py-1 text-xs rounded-full capitalize transition-colors",
                                                     selectedType === type
-                                                        ? "bg-accent text-white"
-                                                        : "bg-white dark:bg-neutral-800 text-neutral-600 hover:bg-neutral-100 dark:hover:bg-neutral-700"
+                                                        ? "bg-accent text-background"
+                                                        : "bg-white dark:bg-neutral-800 text-neutral-600 hover:bg-neutral-100 dark:hover:bg-neutral-200"
                                                 )}
                                             >
                                                 {type.replace('-', ' ')}

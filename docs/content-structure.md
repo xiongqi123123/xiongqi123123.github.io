@@ -10,7 +10,7 @@
 
 | # | 铁律 | 违反后果 |
 |---|---|---|
-| 1 | Markdown 里的资源引用一律写 **`/assets/...` 开头的绝对路径** | 相对路径在 `/awards/` 这类目录式 URL 下会被浏览器解析成 `/awards/xxx`, 构建期零报错, 线上 404。**例外**: `entry.toml` / `entry.bib` 里可以只写裸文件名 (如 `cover.png`), 它会按"本条目文件夹"解析成 `/assets/<页面>/<条目>/cover.png`, 并且同样受构建期校验 |
+| 1 | Markdown 里的资源引用一律写 **`/assets/...` 开头的绝对路径** | 相对路径在 `/awards/` 这类目录式 URL 下会被浏览器解析成 `/awards/xxx`, 构建期零报错, 线上 404。**例外**: `entry.toml` / `entry.bib` 里可以只写裸文件名 (如 `cover.webp`), 它会按"本条目文件夹"解析成 `/assets/<页面>/<条目>/cover.webp`, 并且同样受构建期校验 |
 | 2 | BibTeX 的自定义字段名 **必须全小写** (`selected` / `preview` / `pdf` / `code` / `description` / `keywords`) | 写成 `Preview` / `PDF` / `Selected` 会被解析器完全忽略, 而且也不会出现在页面的 BibTeX 框里 (双重隐身) |
 | 3 | 往条目文件夹里新丢了图片/PDF 之后, 要跑 **`npm run sync`** (或重启 dev server) | 开发中新加的资源不会自动出现在 `public/assets/` 下, 页面上就是裂图。改**文字** (toml/md/bib) 不用重启, dev 模式下不缓存内容, 刷新即生效 |
 
@@ -28,7 +28,8 @@ content/
 │
 ├── site/                             # 站点级资源 (不属于任何条目)
 │   ├── favicon.jpg
-│   └── avatar.png
+│   ├── avatar.webp
+│   └── og.jpg            # 分享链接的预览图, 1200x630
 │
 ├── about/                            # 路由 /
 │   ├── _page.toml                    # 页面级 meta + profile + sections
@@ -40,18 +41,18 @@ content/
 │   ├── _page.toml
 │   └── xiong2026mind/          # ★ 文件夹名 == BibTeX citation key
 │       ├── entry.bib
-│       └── preview.png
+│       └── preview.webp
 │
 ├── awards/                           # 路由 /awards/
 │   ├── _page.toml
 │   ├── 2026-motrixarena-s1/
 │   │   ├── entry.toml
-│   │   ├── cover.png
+│   │   ├── cover.webp
 │   │   └── certificate.pdf
-│   ├── 2024-smart-car/{entry.toml, cover.png}
-│   ├── 2024-craic/{entry.toml, cover.png}
-│   ├── 2024-raicom/{entry.toml, cover.png}
-│   └── 2024-optoelectronic/{entry.toml, cover.png}
+│   ├── 2024-smart-car/{entry.toml, cover.webp}
+│   ├── 2024-craic/{entry.toml, cover.webp}
+│   ├── 2024-raicom/{entry.toml, cover.webp}
+│   └── 2024-optoelectronic/{entry.toml, cover.webp}
 │
 ├── services/                         # 路由 /services/
 │   ├── _page.toml
@@ -73,7 +74,7 @@ content/
 content/<相对路径>   --(scripts/sync-assets.mjs)-->   public/assets/<同样的相对路径>   -->   URL /assets/<同样的相对路径>
 ```
 
-例: `content/awards/2024-craic/cover.png` → 引用时写 `/assets/awards/2024-craic/cover.png`。
+例: `content/awards/2024-craic/cover.webp` → 引用时写 `/assets/awards/2024-craic/cover.webp`。
 
 `public/assets/` 是**生成物**, 已加入 `.gitignore`, 不要手工往里放文件 —— 下次 sync 会把不认识的文件当陈旧文件删掉。
 
@@ -141,7 +142,7 @@ Markdown 走的是文件名后缀: `bio.zh.md` → `bio.en.md` → `bio.md`, 找
 ```toml
 order = 0                                          # 升序, 数字小的排前面; 不写的排到最后
 date = "2025.06"                                   # 右上角日期胶囊, 原样显示
-image = "/assets/awards/2025-robocup/cover.png"    # 也可以只写 "cover.png", 按本条目文件夹解析
+image = "/assets/awards/2025-robocup/cover.webp"    # 也可以只写 "cover.webp", 按本条目文件夹解析
 
 title = { en = "RoboCup", zh = "机器人世界杯" }
 subtitle = { en = "First Prize", zh = "一等奖" }
@@ -177,7 +178,7 @@ label = { en = "Certificate", zh = "获奖证书" }
 
 1. 建文件夹: `content/publications/<citation key>/`
    **文件夹名必须等于 BibTeX 的 citation key**, 例如 `xiong2026mind`。构建期会强制校验, 不一致直接构建失败。
-2. 把预览图和论文 PDF 放进去: `preview.png`、`paper.pdf`。
+2. 把预览图和论文 PDF 放进去: `preview.webp`、`paper.pdf`。
 3. 写 `entry.bib`, **一个文件有且仅有一条** `@xxx{...}`:
 
 ```bibtex
@@ -188,7 +189,7 @@ label = { en = "Certificate", zh = "获奖证书" }
   year = {2026},
   month = aug,
   journal = {IEEE Robotics and Automation Letters (RA-L)},
-  preview = {/assets/publications/xiong2026mind/preview.png},
+  preview = {/assets/publications/xiong2026mind/preview.webp},
   pdf = {/assets/publications/xiong2026mind/paper.pdf},
   doi = {...},
   code = {https://github.com/...},
@@ -203,7 +204,7 @@ label = { en = "Certificate", zh = "获奖证书" }
 **注意**:
 - `selected={true}` (小写) 的论文会出现在首页的 Selected Publications 区。只认小写的 `{true}` / `{yes}`。
 - 所有自定义字段名全小写 —— 见第 1 节铁律 2。
-- 列表顺序由 bib 解析器按 `year` 降序 → `month` 降序自动排, 不用手工调。
+- 列表顺序由 bib 解析器按 `year` 降序 → `month` 降序自动排, 不用手工调。`month` 只管排序, 不会出现在复制出来的 BibTeX 里。
 - `author` 里的 `*` (通讯作者) 和 `#` (共同一作) 标记会被前端识别并渲染。
 
 ### 论文 PDF 怎么放
@@ -214,7 +215,7 @@ MarginAD 的 PDF 已经接上了, 现成的例子:
 content/publications/xiong2026mind/
 ├── entry.bib          # 里面写 pdf = {/assets/publications/xiong2026mind/MarginAD.pdf}
 ├── MarginAD.pdf
-└── preview.png
+└── preview.webp
 ```
 
 新论文照做即可: 文件放进条目文件夹, 在 `entry.bib` 里加一行 `pdf = {...}`, `npm run build` 之后 PDF 按钮自动出现。
@@ -231,7 +232,7 @@ show_bibtex={false},
 
 BibTeX 按钮就不显示。正式 bib 出来后删掉这一行即可恢复。
 
-> 复制出来的 BibTeX 会自动剔除站内字段 (`selected` / `show_bibtex` / `preview` / `pdf` / `code` / `description` / `keywords`) 以及 `abstract` 和 `langid` —— 别人拿到的是干净的引用, 不会拖着一整段摘要。作者名里的 `*` (通讯) 和 `#` (共同一作) 标记也会被清掉。
+> 复制出来的 BibTeX 会自动剔除站内字段 (`selected` / `show_bibtex` / `preview` / `pdf` / `code` / `description` / `month`) 以及 `abstract` 和 `langid` —— 别人拿到的是干净的引用, 不会拖着一整段摘要。作者名里的 `*` (通讯) 和 `#` (共同一作) 标记也会被清掉。
 
 ---
 
@@ -268,12 +269,11 @@ BibTeX 按钮就不显示。正式 bib 出来后删掉这一行即可恢复。
 ## 7. 已知遗留 (不是 bug, 是还没填的坑)
 
 - **CV 内容偏薄**: `content/cv/cv.en.md` / `cv.zh.md` 现有内容 (学历、实习、论文、奖项、服务) 都与 `content/` 里的事实一致, 但技能、项目经历等还没写。**注意它和站点数据是人工同步的**, 改了奖项/论文别忘了回头同步 CV。
-- **`location_url` 是占位**: `content/config.toml` 里 `location_url = "https://maps.google.com"` 没有指向具体地点。
 - **BibTeX 里不要写 LaTeX 细空格 `\,`**: 页面不跑 LaTeX, `0.60\,m` 会原样渲染成 `0.60,m` (读起来像断句错误)。直接写普通空格 `0.60 m`。现有 abstract 已经改过。
 - **Markdown 里插图要写绝对路径**: 三处 Markdown 渲染都没有覆写 `img`, 所以 `bio.md` / `cv.md` 里写 `![](...)` 时路径必须是 `/assets/...` 开头。
 - **推上 `main` 会自动部署**: `.github/workflows/deploy.yml` 的 push 触发已启用, 手动 `workflow_dispatch` 只是备用。改完内容后"线上没变", 先去 GitHub Actions 看那次 run 是否失败。
 - **`svg2ico` 是没人用的遗留依赖**: 留在 `devDependencies` 里, 删它会引起 package-lock 大面积变更, 暂不处理。
-- **图片没有压过**: `images.unoptimized: true` 意味着浏览器下的就是原图。`content/site/avatar.png` 有 1.5 MB 却只渲染成 256×256, 另有 3 张奖项封面在 1 MB 上下。想减带宽就自己重新导出 (缩到 512px / 转 WebP), 改完文件名记得同步改引用。
+- **图片要自己压好再放进来**: `images.unoptimized: true` 意味着浏览器下的就是原图。现有图片都是 WebP (头像高 512px, logo 宽 192px, 论文图和奖项封面宽 1000px 以内, 质量 85), 新图照这个规格用 `cwebp -q 85 -resize <宽> 0 in.png -o out.webp` 导出。
 
 ---
 
@@ -293,7 +293,7 @@ selected = true        # 首页"精选开源项目"只显示 selected = true 的
 date = "2026.05"
 image = "logo.png"
 link = "https://github.com/<user>/<repo>"
-stars = 297            # 手写! 静态导出没有后端, 拉不到实时 star 数
+stars = 0              # 初始值随便写, 部署时自动改成实时数; 删掉这行就不显示星数
 
 title = { en = "Awesome Rebuttal", zh = "Awesome Rebuttal" }
 
@@ -310,7 +310,7 @@ zh = """..."""
 
 | 字段 | 说明 |
 |---|---|
-| `stars` | 手动维护。README 里用的是 shields.io 徽章, 那个是实时的; 站点这边不行 |
+| `stars` | 自动更新: 每次部署 (以及每天一次的定时部署) 由 `scripts/update-stars.mjs` 从 GitHub 拉取; 拉取失败时用文件里的值。本地想刷新跑 `npm run stars` |
 | `selected` | 只影响首页那一块; 不管真假, 条目都会出现在 `/projects/` 页 |
 | `details` | 展开面板, 整卡宽度渲染 |
 | `image` | 方形 logo 最好。宽截图 (如 2:1) 在 64×64 框里会缩得很小 |

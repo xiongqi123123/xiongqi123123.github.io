@@ -91,16 +91,16 @@ export default function ProjectCard({ project, embedded = false, index = 0 }: Pr
                         href={project.link}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center px-3 py-1 rounded-md text-xs font-medium bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 hover:bg-accent hover:text-white transition-colors"
+                        className="inline-flex items-center px-3 py-1 rounded-md text-xs font-medium bg-neutral-100 dark:bg-neutral-800 text-neutral-700 hover:bg-accent hover:text-background transition-colors"
                     >
                         <Github className="h-3 w-3 mr-1.5" />
                         {messages.projects.repository}
                     </a>
                 )}
-                {/* Hand-written in entry.toml — a static export cannot fetch this live. */}
+                {/* Refreshed on every deploy by scripts/update-stars.mjs. */}
                 {typeof project.stars === 'number' && (
                     <span
-                        className="inline-flex items-center px-3 py-1 rounded-md text-xs font-medium bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300"
+                        className="inline-flex items-center px-3 py-1 rounded-md text-xs font-medium bg-neutral-100 dark:bg-neutral-800 text-neutral-700"
                         title={messages.projects.stars}
                     >
                         <StarIcon className="h-3 w-3 mr-1.5" />
@@ -113,8 +113,8 @@ export default function ProjectCard({ project, embedded = false, index = 0 }: Pr
                         className={cn(
                             "inline-flex items-center px-3 py-1 rounded-md text-xs font-medium transition-colors",
                             expandedDetails
-                                ? "bg-accent text-white"
-                                : "bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 hover:bg-accent hover:text-white"
+                                ? "bg-accent text-background"
+                                : "bg-neutral-100 dark:bg-neutral-800 text-neutral-700 hover:bg-accent hover:text-background"
                         )}
                     >
                         <DocumentTextIcon className="h-3 w-3 mr-1.5" />
@@ -138,7 +138,7 @@ export default function ProjectCard({ project, embedded = false, index = 0 }: Pr
                         exit={{ opacity: 0, height: 0 }}
                         className="overflow-hidden mt-4"
                     >
-                        <div className="bg-neutral-50 dark:bg-neutral-800 rounded-lg p-4 border border-neutral-200 dark:border-neutral-700 text-sm text-neutral-600 dark:text-neutral-500 leading-relaxed">
+                        <div className="bg-neutral-50 dark:bg-neutral-800 rounded-lg p-4 border border-neutral-200 text-sm text-neutral-600 dark:text-neutral-500 leading-relaxed">
                             <ReactMarkdown components={markdownComponents}>{project.details}</ReactMarkdown>
                         </div>
                     </motion.div>

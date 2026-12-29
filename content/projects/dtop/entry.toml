@@ -1,9 +1,9 @@
 order = 3
 selected = true
 date = "2025.07"
-image = "preview.png"
+image = "preview.webp"
 link = "https://github.com/xiongqi123123/dtop"
-stars = 10
+stars = 12
 
 title = { en = "Dtop", zh = "Dtop" }
 

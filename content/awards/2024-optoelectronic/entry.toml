@@ -1,6 +1,6 @@
 order = 5
 date = "2024.08"
-image = "/assets/awards/2024-optoelectronic/cover.png"
+image = "/assets/awards/2024-optoelectronic/cover.webp"
 
 title = { en = "National Optoelectronic Design Competition for College Students", zh = "全国大学生光电设计竞赛" }
 subtitle = { en = "National Third Prize", zh = "全国三等奖" }

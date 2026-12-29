@@ -1,13 +1,5 @@
 @import "tailwindcss";
 
-@font-face {
-  font-family: "Georgia CDN";
-  src: url("https://jialeliu.com/fonts/georgiab.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-}
-
 /* Explicitly set dark mode to use class strategy */
 @variant dark (&:where(.dark, .dark *));
 
@@ -22,9 +14,9 @@
   --primary: #1e293b;
   --primary-light: #334155;
   --primary-dark: #0f172a;
-  --accent: #d4a562;
-  --accent-light: #e4b976;
-  --accent-dark: #b8914d;
+  --accent: #8f6328; /* 5.3:1 on the page, 4.8:1 on neutral-100 */
+  --accent-light: #d4a562;
+  --accent-dark: #6f4b18;
   
   /* Neutral colors */
   --neutral-50: #f8fafc;
@@ -86,7 +78,7 @@
   
   /* Typography */
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-serif: 'Georgia CDN', Georgia, serif;
+  --font-serif: 'Newsreader Variable', Georgia, serif;
   --font-mono: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace;
   
   /* Font sizes */
@@ -160,7 +152,8 @@ html[data-locale^="zh"] {
   --glass-border: rgba(255, 255, 255, 0.1);
   --glass-shadow: rgba(0, 0, 0, 0.5);
   
-  /* Neutral colors for dark mode - properly inverted */
+  /* 50-700 are flipped here, so `text-neutral-700` is already light in dark mode.
+     Do not add `dark:text-neutral-300/400` in components: that flips it back to dark-on-dark. */
   --neutral-50: #0f172a;
   --neutral-100: #1e293b;
   --neutral-200: #334155;

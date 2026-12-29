@@ -4,6 +4,9 @@ on:
   push:
     branches:
       - main
+  # 每天北京时间 03:17 重新部署一次, 只为刷新开源项目的 star 数
+  schedule:
+    - cron: '17 19 * * *'
   # 保留手动触发: 内容没变但想重新部署时用得上
   workflow_dispatch:
 
@@ -39,6 +42,12 @@ jobs:
         env:
           npm_config_registry: https://registry.npmjs.org
           npm_config_fetch_retries: 5
+
+      # 只改 runner 上的工作区, 不提交回仓库; 拉取失败就沿用 entry.toml 里的旧值
+      - name: Refresh GitHub star counts
+        run: npm run stars
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
 
       # prebuild 钩子会先跑 scripts/sync-assets.mjs:
       # 把 content/** 下的图片/PDF 镜像到 public/assets/, 并校验死链与结构。

@@ -8,10 +8,12 @@
     "start": "next start",
     "lint": "next lint",
     "sync": "node scripts/sync-assets.mjs",
+    "stars": "node scripts/update-stars.mjs",
     "predev": "node scripts/sync-assets.mjs",
     "prebuild": "node scripts/sync-assets.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/newsreader": "^6.0.2",
     "@headlessui/react": "^2.2.4",
     "@heroicons/react": "^2.2.0",
     "bibtex-parse-js": "^0.0.24",

@@ -1,10 +1,12 @@
 import type { Metadata } from 'next';
+import '@fontsource-variable/newsreader/wght.css';
 import './globals.css';
 import Navigation from '@/components/layout/Navigation';
 import Footer from '@/components/layout/Footer';
 import { ThemeProvider } from '@/components/ui/ThemeProvider';
 import { LocaleProvider } from '@/components/ui/LocaleProvider';
 import { getConfig } from '@/lib/config';
+import { getPageConfig } from '@/lib/content';
 import { getRuntimeI18nConfig } from '@/lib/i18n/config';
 import type { SiteConfig } from '@/lib/config';
 
@@ -30,13 +32,17 @@ export async function generateMetadata(): Promise<Metadata> {
   const runtimeI18n = getRuntimeI18nConfig(config.i18n);
   const openGraphLocale = runtimeI18n.defaultLocale === 'zh' ? 'zh_CN' : 'en_US';
 
+  const about = getPageConfig<{ profile?: { research_interests?: string[] } }>('about');
+
   return {
+    metadataBase: new URL(config.site.url),
+    alternates: { canonical: './' },
     title: {
       default: config.site.title,
       template: `%s | ${config.site.title}`,
     },
     description: config.site.description,
-    keywords: [config.author.name, 'PhD', 'Research', config.author.institution],
+    keywords: [config.author.name, config.author.institution, ...(about?.profile?.research_interests ?? [])],
     authors: [{ name: config.author.name }],
     creator: config.author.name,
     publisher: config.author.name,
@@ -46,10 +52,11 @@ export async function generateMetadata(): Promise<Metadata> {
     openGraph: {
       type: 'website',
       locale: openGraphLocale,
-      title: config.site.title,
-      description: config.site.description,
+      // No title/description: Next fills them from each page's own metadata.
       siteName: `${config.author.name}'s Academic Website`,
+      images: [{ url: config.site.og_image, width: 1200, height: 630 }],
     },
+    twitter: { card: 'summary_large_image' },
   };
 }
 
@@ -149,15 +156,6 @@ export default function RootLayout({
     <html lang={runtimeI18n.defaultLocale} className="scroll-smooth" suppressHydrationWarning>
       <head>
         <link rel="icon" href={config.site.favicon} type={getFaviconMimeType(config.site.favicon)} />
-        <link rel="dns-prefetch" href="https://jialeliu.com" />
-        <link rel="preconnect" href="https://jialeliu.com" crossOrigin="" />
-        <link
-          rel="preload"
-          as="font"
-          type="font/woff2"
-          href="https://jialeliu.com/fonts/georgiab.woff2"
-          crossOrigin=""
-        />
         <script
           dangerouslySetInnerHTML={{
             __html: `

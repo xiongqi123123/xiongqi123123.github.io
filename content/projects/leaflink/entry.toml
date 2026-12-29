@@ -1,9 +1,9 @@
 order = 2
 selected = true
 date = "2026.03"
-image = "logo.png"
+image = "logo.webp"
 link = "https://github.com/xiongqi123123/LeafLink"
-stars = 11
+stars = 15
 
 title = { en = "LeafLink", zh = "LeafLink" }
 

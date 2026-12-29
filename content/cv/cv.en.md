@@ -13,7 +13,7 @@
 
 - **Mind the Margin: Safety- and Physical-Aware Planning for End-to-End Autonomous Driving**
   Qi Xiong, Jinlai Zhang, Chuan Hu, Hao Chen, Lin Hu.
-  *IEEE Robotics and Automation Letters (RA-L)*, 2026.
+  *IEEE Robotics and Automation Letters (RA-L)*, vol. 11, no. 11, pp. 13421–13428, 2026.
 
 ## Awards & Honors
 

@@ -1,10 +1,10 @@
 order = 1
 selected = true
 date = "2026.05"
-image = "logo.png"
+image = "logo.webp"
 link = "https://github.com/xiongqi123123/awesome-rebuttal"
 # GitHub star 数需手动更新: 静态导出没有后端, 无法实时拉取
-stars = 297
+stars = 1
 
 title = { en = "Awesome Rebuttal", zh = "Awesome Rebuttal" }
 

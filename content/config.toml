@@ -10,13 +10,17 @@
 title = { en = "Qi Xiong", zh = "熊旗" }
 description = { en = "Personal website of Qi Xiong, researching end-to-end autonomous driving, robotics, and computer vision.", zh = "熊旗的个人主页" }
 favicon = "/assets/site/favicon.jpg"
-last_updated = { en = "August 27, 2026", zh = "2026年08月27日" }
+# 站点根地址: sitemap / canonical / 分享预览图都靠它拼绝对地址
+url = "https://xiongqi123123.github.io"
+# 分享链接时的预览图, 1200x630
+og_image = "/assets/site/og.jpg"
+last_updated = { en = "December 29, 2026", zh = "2026年12月29日" }
 
 [author]
 name = { en = "Qi Xiong", zh = "熊旗" }
 title = { en = "Master's student", zh = "硕士研究生" }
 institution = { en = "Xidian University", zh = "西安电子科技大学" }
-avatar = "/assets/site/avatar.png"
+avatar = "/assets/site/avatar.webp"
 
 # 额外身份, 显示在 institution 下方; 一行一个, 以后再加身份直接往数组里追, 不用改代码
 [author.affiliations]
@@ -25,9 +29,9 @@ zh = ["地瓜机器人实习生"]
 
 [social]
 # Contact information (leave blank or delete to hide)
-email = "xiongqi@stu.csust.edu.cn"
+email = "xiongqi@stu.xidian.edu.cn"
 location = { en = "Xi'an, China", zh = "西安，中国" }
-location_url = "https://maps.google.com"
+location_url = "https://www.google.com/maps/search/?api=1&query=Xidian+University"
 google_scholar = "https://scholar.google.com/citations?user=alkeilYAAAAJ&hl=zh-CN"
 orcid = "https://orcid.org/0009-0000-1212-9053"
 github = "https://github.com/xiongqi123123"

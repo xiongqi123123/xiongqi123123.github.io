@@ -66,14 +66,14 @@ export default function PublicationCard({ publication: pub, embedded = false, in
                 {/* min-w-0 lets long unbreakable strings (DOIs, URLs) wrap instead of
                     stretching this flex child past the card. */}
                 <div className="flex-1 min-w-0">
-                    <p className={`${embedded ? "text-sm" : "text-base"} text-neutral-600 dark:text-neutral-400 mb-2`}>
+                    <p className={`${embedded ? "text-sm" : "text-base"} text-neutral-600 mb-2`}>
                         {pub.authors.map((author, idx) => (
                             <span key={idx}>
                                 <span className={`${author.isHighlighted ? 'font-semibold text-accent' : ''} ${author.isCoAuthor ? `underline underline-offset-4 ${author.isHighlighted ? 'decoration-accent' : 'decoration-neutral-400'}` : ''}`}>
                                     {author.name}
                                 </span>
                                 {author.isCorresponding && (
-                                    <sup className={`ml-0 ${author.isHighlighted ? 'text-accent' : 'text-neutral-600 dark:text-neutral-400'}`}>†</sup>
+                                    <sup className={`ml-0 ${author.isHighlighted ? 'text-accent' : 'text-neutral-600'}`}>†</sup>
                                 )}
                                 {idx < pub.authors.length - 1 && ', '}
                             </span>
@@ -95,7 +95,7 @@ export default function PublicationCard({ publication: pub, embedded = false, in
                                 href={`https://doi.org/${pub.doi}`}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center px-3 py-1 rounded-md text-xs font-medium bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 hover:bg-accent hover:text-white transition-colors"
+                                className="inline-flex items-center px-3 py-1 rounded-md text-xs font-medium bg-neutral-100 dark:bg-neutral-800 text-neutral-700 hover:bg-accent hover:text-background transition-colors"
                             >
                                 DOI
                             </a>
@@ -105,7 +105,7 @@ export default function PublicationCard({ publication: pub, embedded = false, in
                                 href={pub.code}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center px-3 py-1 rounded-md text-xs font-medium bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 hover:bg-accent hover:text-white transition-colors"
+                                className="inline-flex items-center px-3 py-1 rounded-md text-xs font-medium bg-neutral-100 dark:bg-neutral-800 text-neutral-700 hover:bg-accent hover:text-background transition-colors"
                             >
                                 {messages.publications.code}
                             </a>
@@ -115,7 +115,7 @@ export default function PublicationCard({ publication: pub, embedded = false, in
                                 href={pdfHref}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center px-3 py-1 rounded-md text-xs font-medium bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 hover:bg-accent hover:text-white transition-colors"
+                                className="inline-flex items-center px-3 py-1 rounded-md text-xs font-medium bg-neutral-100 dark:bg-neutral-800 text-neutral-700 hover:bg-accent hover:text-background transition-colors"
                             >
                                 <DocumentArrowDownIcon className="h-3 w-3 mr-1.5" />
                                 PDF
@@ -127,8 +127,8 @@ export default function PublicationCard({ publication: pub, embedded = false, in
                                 className={cn(
                                     "inline-flex items-center px-3 py-1 rounded-md text-xs font-medium transition-colors",
                                     expandedAbstract
-                                        ? "bg-accent text-white"
-                                        : "bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 hover:bg-accent hover:text-white"
+                                        ? "bg-accent text-background"
+                                        : "bg-neutral-100 dark:bg-neutral-800 text-neutral-700 hover:bg-accent hover:text-background"
                                 )}
                             >
                                 <DocumentTextIcon className="h-3 w-3 mr-1.5" />
@@ -141,8 +141,8 @@ export default function PublicationCard({ publication: pub, embedded = false, in
                                 className={cn(
                                     "inline-flex items-center px-3 py-1 rounded-md text-xs font-medium transition-colors",
                                     expandedBibtex
-                                        ? "bg-accent text-white"
-                                        : "bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 hover:bg-accent hover:text-white"
+                                        ? "bg-accent text-background"
+                                        : "bg-neutral-100 dark:bg-neutral-800 text-neutral-700 hover:bg-accent hover:text-background"
                                 )}
                             >
                                 <BookOpenIcon className="h-3 w-3 mr-1.5" />
@@ -164,7 +164,7 @@ export default function PublicationCard({ publication: pub, embedded = false, in
                         exit={{ opacity: 0, height: 0 }}
                         className="overflow-hidden mt-4"
                     >
-                        <div className="bg-neutral-50 dark:bg-neutral-800 rounded-lg p-4 border border-neutral-200 dark:border-neutral-700">
+                        <div className="bg-neutral-50 dark:bg-neutral-800 rounded-lg p-4 border border-neutral-200">
                             <p className="text-sm text-neutral-600 dark:text-neutral-500 leading-relaxed">
                                 {pub.abstract}
                             </p>
@@ -179,7 +179,7 @@ export default function PublicationCard({ publication: pub, embedded = false, in
                         exit={{ opacity: 0, height: 0 }}
                         className="overflow-hidden mt-4"
                     >
-                        <div className="relative bg-neutral-50 dark:bg-neutral-800 rounded-lg p-4 border border-neutral-200 dark:border-neutral-700">
+                        <div className="relative bg-neutral-50 dark:bg-neutral-800 rounded-lg p-4 border border-neutral-200">
                             <pre className="text-xs text-neutral-600 dark:text-neutral-500 overflow-x-auto whitespace-pre-wrap font-mono">
                                 {pub.bibtex}
                             </pre>
@@ -187,7 +187,7 @@ export default function PublicationCard({ publication: pub, embedded = false, in
                                 onClick={() => {
                                     navigator.clipboard.writeText(pub.bibtex || '');
                                 }}
-                                className="absolute top-2 right-2 p-1.5 rounded-md bg-white dark:bg-neutral-700 text-neutral-500 hover:text-accent shadow-sm border border-neutral-200 dark:border-neutral-600 transition-colors"
+                                className="absolute top-2 right-2 p-1.5 rounded-md bg-white dark:bg-neutral-200 text-neutral-500 hover:text-accent shadow-sm border border-neutral-200 transition-colors"
                                 title={messages.common.copyToClipboard}
                             >
                                 <ClipboardDocumentIcon className="h-4 w-4" />

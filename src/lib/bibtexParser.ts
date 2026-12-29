@@ -55,7 +55,7 @@ export function parseBibTeX(bibtexContent: string, locale?: string): Publication
     const type = typeMapping[entry.entryType.toLowerCase()] || 'journal';
 
     // Parse tags/keywords
-    const keywords = tags.keywords?.split(',').map((k: string) => k.trim()) || [];
+    const keywords = tags.keywords?.split(/[;,]/).map((k: string) => k.trim()) || [];
 
     // Parse selected field (convert string to boolean)
     const selected = tags.selected === 'true' || tags.selected === 'yes';
@@ -99,10 +99,11 @@ export function parseBibTeX(bibtexContent: string, locale?: string): Publication
 
       // Store original BibTeX (excluding custom fields)
       bibtex: showBibtex
-        // Excluded: site-internal fields (selected/show_bibtex/preview/pdf/description/keywords)
+        // Excluded: site-internal fields (selected/show_bibtex/preview/pdf/description), `month`
+        // (only drives the ordering here; IEEE exports do not carry it),
         // plus `abstract` and `langid` — a citation someone copies should be the citation, not a
         // 1.5 KB abstract dump. The abstract still renders in its own panel.
-        ? reconstructBibTeX(entry, ['selected', 'show_bibtex', 'preview', 'description', 'keywords', 'code', 'pdf', 'pdfurl', 'abstract', 'langid'])
+        ? reconstructBibTeX(entry, ['selected', 'show_bibtex', 'preview', 'description', 'month', 'code', 'pdf', 'pdfurl', 'abstract', 'langid'])
         : undefined,
     };
 

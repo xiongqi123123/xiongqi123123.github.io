@@ -15,6 +15,9 @@ export interface SiteConfig {
     title: string;
     description: string;
     favicon: string;
+    /** Absolute site root, e.g. "https://example.github.io". */
+    url: string;
+    og_image: string;
     last_updated?: string;
   };
   author: {
@@ -217,6 +220,8 @@ function buildSiteConfig(raw: RawConfig, ctx: LocaleContext): SiteConfig {
       title: localizedString(rawSite.title, ctx) ?? '',
       description: localizedString(rawSite.description, ctx) ?? '',
       favicon: asString(rawSite.favicon) ?? '',
+      url: asString(rawSite.url) ?? '',
+      og_image: asString(rawSite.og_image) ?? '',
       last_updated: localizedString(rawSite.last_updated, ctx),
     },
     author: {

@@ -342,7 +342,8 @@ for (const ent of fs.readdirSync(CONTENT_DIR, { withFileTypes: true })) {
         checkSectionSources(pageTomlRel, page.sections);
     }
 
-    if (pageType !== 'card' && pageType !== 'publication') continue;
+    const isCardLike = pageType === 'card' || pageType === 'project'; // 同一个加载器, 同一套 entry.toml
+    if (!isCardLike && pageType !== 'publication') continue;
 
     const subDirs = fs
         .readdirSync(pageDir, { withFileTypes: true })
@@ -357,7 +358,7 @@ for (const ent of fs.readdirSync(CONTENT_DIR, { withFileTypes: true })) {
     for (const id of subDirs) {
         const scope = `${pageId}/${id}`;
 
-        if (pageType === 'card') {
+        if (isCardLike) {
             const entryRel = `${scope}/entry.toml`;
             if (!contentExists(entryRel)) {
                 err(`[structure] missing content/${entryRel} (card entry)`);

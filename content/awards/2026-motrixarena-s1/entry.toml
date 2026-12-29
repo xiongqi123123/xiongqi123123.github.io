@@ -1,6 +1,6 @@
 order = 1
 date = "2026.03"
-image = "/assets/awards/2026-motrixarena-s1/cover.png"
+image = "/assets/awards/2026-motrixarena-s1/cover.webp"
 
 title = { en = "MotrixArena S1 Simulation Challenge", zh = "MotrixArena S1 仿真挑战赛" }
 subtitle = { en = "Second Prize", zh = "二等奖" }

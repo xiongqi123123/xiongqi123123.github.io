@@ -87,7 +87,7 @@ export default function CardPage({ config, embedded = false }: { config: CardPag
                                         <h3 className={`${embedded ? "text-lg" : "text-xl"} font-semibold text-primary`}>{item.title}</h3>
                                     )}
                                     {item.date && (
-                                        <span className="text-sm text-neutral-500 font-medium bg-neutral-100 dark:bg-neutral-800 px-2 py-1 rounded whitespace-nowrap ml-2">
+                                        <span className="text-sm text-neutral-600 font-medium bg-neutral-100 dark:bg-neutral-800 px-2 py-1 rounded whitespace-nowrap ml-2">
                                             {item.date}
                                         </span>
                                     )}
@@ -110,7 +110,7 @@ export default function CardPage({ config, embedded = false }: { config: CardPag
                                                 href={att.file}
                                                 target="_blank"
                                                 rel="noopener noreferrer"
-                                                className="inline-flex items-center px-3 py-1 rounded-md text-xs font-medium bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 hover:bg-accent hover:text-white transition-colors"
+                                                className="inline-flex items-center px-3 py-1 rounded-md text-xs font-medium bg-neutral-100 dark:bg-neutral-800 text-neutral-700 hover:bg-accent hover:text-background transition-colors"
                                             >
                                                 <DocumentArrowDownIcon className="h-3 w-3 mr-1.5" />
                                                 {att.label}

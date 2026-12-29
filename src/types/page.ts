@@ -44,7 +44,7 @@ export interface CardItem {
     // --- project entries only -------------------------------------------------
     /** Marks a project as representative; the homepage block shows only these. */
     selected?: boolean;
-    /** GitHub star count. Hand-written: a static export has no backend to fetch it live. */
+    /** GitHub star count, refreshed on every deploy by scripts/update-stars.mjs. */
     stars?: number;
     /** Long description behind the "Details" toggle. Markdown. */
     details?: string;
