@@ -24,8 +24,8 @@ export const inkLink =
 /** Serif labels. Songti has no medium weight: a hairline stroke brings small Chinese up to the Latin beside it. */
 export const serif = (text = '') => cn('font-serif font-medium', /[\u4e00-\u9fff]/.test(text) && '[-webkit-text-stroke:0.35px]');
 
-/** What a picture lies on: its white background multiplies into the paper; on a dark page it gets a slip of paper. */
-export const slip = 'bg-background bg-(image:--paper) dark:overflow-hidden dark:rounded-lg dark:bg-primary';
+/** What a picture lies on: its white background multiplies into the paper. */
+export const slip = 'bg-background bg-(image:--paper)';
 
 /** A line ruled by hand. It stretches to its box without its stroke getting thicker, and ends
  * at the height it began, so several can be laid end to end. */

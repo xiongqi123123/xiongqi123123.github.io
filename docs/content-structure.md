@@ -122,7 +122,7 @@ Markdown 走的是文件名后缀: `bio.zh.md` → `bio.en.md` → `bio.md`, 找
    ```
 2. 给需要翻译的 localized value **加一个 key** (`title = { en = "...", zh = "...", ja = "..." }`)。
 3. 加 `content/about/bio.ja.md`、`content/cv/cv.ja.md`。
-4. **界面文案要另外补一份**: 研究兴趣、Abstract / BibTeX / Code 按钮、搜索框占位、主题切换、Last updated、View All 等等**不在 `content/` 里**, 它们硬编码在 `src/lib/i18n/messages.ts`。复制里面的 `const zh: LocaleMessages = {...}` 改成 `const ja`, 再加进文件末尾的 `messages` 映射。不补也能跑, 只是界面文字会全部回退成英文 (`getMessages()` 的兜底是 `en`) —— 内容是日语、按钮是英语, 很容易被误以为是自己配错了。
+4. **界面文案要另外补一份**: 研究兴趣、Abstract / BibTeX / Code 按钮、搜索框占位、Last updated、View All 等等**不在 `content/` 里**, 它们硬编码在 `src/lib/i18n/messages.ts`。复制里面的 `const zh: LocaleMessages = {...}` 改成 `const ja`, 再加进文件末尾的 `messages` 映射。不补也能跑, 只是界面文字会全部回退成英文 (`getMessages()` 的兜底是 `en`) —— 内容是日语、按钮是英语, 很容易被误以为是自己配错了。
 
 **不需要复制任何结构**: navigation 骨架、sections 列表、`features`、条目的图片/附件路径全站只有一份。漏翻的字段会自动回退到 `default_locale`。
 

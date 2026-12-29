@@ -1,14 +1,10 @@
 @import "tailwindcss";
 
-/* Dark mode is driven by the .dark class (set before paint in layout.tsx) */
-@variant dark (&:where(.dark, .dark *));
-
 /* Warm paper, ink strokes and one clay accent. Components never write colour
    values, only these tokens: `primary` is the ink, `accent` the one interactive
    colour, `clay-soft` / `sage-soft` / `sky-soft` are for drawn shapes only, never for text. */
-:root,
-.light {
-  color-scheme: light;
+:root {
+  color-scheme: only light; /* one look for everyone, whatever the system prefers */
   --background: #f7f0e7;
   --foreground: #22221e;
 
@@ -33,34 +29,6 @@
 
   /* Static paper grain: sparse ink specks from SVG noise */
   --paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .13 0 0 0 0 .13 0 0 0 0 .12 .2 0 0 0 -.11'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
-}
-
-.dark {
-  color-scheme: dark;
-  --background: #181612;
-  --foreground: #ebe3d9;
-
-  --primary: #ebe3d9;
-  --accent: #e5955d;
-  --accent-dark: #f0b083;
-  --clay-soft: #b97a50;
-  --sage-soft: #4f5e4a;
-  --sky-soft: #527790;
-
-  /* 50-700 are flipped here, so `text-neutral-700` is already light in dark mode.
-     Do not add `dark:text-neutral-300/400` in components: that flips it back to dark-on-dark. */
-  --neutral-50: #1f1d18;
-  --neutral-100: #25221e;
-  --neutral-200: #36332e;
-  --neutral-300: #57544e;
-  --neutral-400: #7d776f;
-  --neutral-500: #a09a91;
-  --neutral-600: #bab3a9;
-  --neutral-700: #d6cec3;
-  --neutral-800: #25221e;
-  --neutral-900: #181612;
-
-  --paper: none; /* grain reads as dust on a dark page */
 }
 
 /* Flat: removing the shadow namespace makes every shadow utility generate nothing */

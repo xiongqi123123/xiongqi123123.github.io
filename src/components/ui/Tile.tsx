@@ -9,15 +9,15 @@ import { HandLine, slip } from './drawn';
 export const tiles = '-mb-12 grid gap-x-14';
 
 const frames = {
-    logo: ['h-14', 'dark:p-2', 'h-14 dark:h-10'],
+    logo: ['h-14', 'h-14'],
     // A touch taller than A4 on its side: a wide sheet fills the column edge to edge, an upright one stands in the middle.
-    sheet: ['@container aspect-[7/5] justify-center', '', 'max-h-[calc(100cqw*5/7)]'],
+    sheet: ['@container aspect-[7/5] justify-center', 'max-h-[calc(100cqw*5/7)]'],
 };
 
 /** A picture standing on a common line, a title, a few words, and a foot: something on the left, the date on the right. */
 export default function Tile({ item, href, frame, foot }: { item: CardItem; href?: string; frame: keyof typeof frames; foot?: ReactNode }) {
     const Head = href ? 'a' : 'div';
-    const [box, margin, image] = frames[frame];
+    const [box, image] = frames[frame];
 
     return (
         <li className="row-span-4 grid grid-rows-subgrid pb-12">
@@ -27,7 +27,7 @@ export default function Tile({ item, href, frame, foot }: { item: CardItem; href
             >
                 <span className={cn('flex items-end', box)}>
                     {item.image && (
-                        <span className={cn(slip, margin, 'block transition-transform duration-300 group-[a]:group-hover:-translate-y-1')}>
+                        <span className={cn(slip, 'block transition-transform duration-300 group-[a]:group-hover:-translate-y-1')}>
                             <Image src={item.image} alt="" width={400} height={400} className={cn(image, 'w-auto max-w-full mix-blend-multiply')} />
                         </span>
                     )}

@@ -30,7 +30,7 @@ export default function ProjectsList({ config, embedded = false }: { config: Pro
                     <article key={project.id} className="grid gap-x-12 gap-y-6 md:grid-cols-[2fr_3fr]">
                         <div>
                             {project.image && (
-                                <div className={cn(slip, 'mx-auto w-fit dark:p-3')}>
+                                <div className={cn(slip, 'mx-auto w-fit')}>
                                     <Image src={project.image} alt="" width={400} height={400} className="max-h-50 w-auto max-w-full mix-blend-multiply" />
                                 </div>
                             )}

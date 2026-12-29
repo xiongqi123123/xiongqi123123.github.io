@@ -7,13 +7,6 @@ export interface LocaleMessages {
   navigation: {
     openMainMenu: string;
   };
-  theme: {
-    system: string;
-    light: string;
-    dark: string;
-    currentTheme: string;
-    cycleTheme: string;
-  };
   profile: {
     /** What clicking the bear does, for screen readers, and what it answers. */
     sayHi: string;
@@ -58,13 +51,6 @@ const en: LocaleMessages = {
   navigation: {
     openMainMenu: 'Open main menu',
   },
-  theme: {
-    system: 'System',
-    light: 'Light',
-    dark: 'Dark',
-    currentTheme: 'Current theme',
-    cycleTheme: 'Click to cycle theme',
-  },
   profile: {
     sayHi: 'Say hi to the bear',
     hi: 'Hi there!',
@@ -105,13 +91,6 @@ const zh: LocaleMessages = {
   },
   navigation: {
     openMainMenu: '打开主菜单',
-  },
-  theme: {
-    system: '跟随系统',
-    light: '浅色',
-    dark: '深色',
-    currentTheme: '当前主题',
-    cycleTheme: '点击切换主题',
   },
   profile: {
     sayHi: '和小熊打个招呼',

@@ -60,7 +60,7 @@ export default function PublicationCard({ publication: pub }: { publication: Pub
         // Without one the text takes the whole width and is as tall as it needs to be.
         <article className={cn('grid items-start gap-x-12 gap-y-6', previewSrc && 'md:grid-cols-[2fr_3fr]')}>
             {previewSrc && (
-                <div className={cn(slip, 'md:h-80 dark:p-3')}>
+                <div className={cn(slip, 'md:h-80')}>
                     <Image
                         src={previewSrc}
                         alt=""

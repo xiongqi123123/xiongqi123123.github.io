@@ -7,9 +7,7 @@ import { BearHead, BearPaws, CrayonBlob, pen } from '@/components/ui/Bear';
 import { rise } from '@/components/ui/drawn';
 import { Glass } from '@/components/ui/marks';
 
-/** Drawn on a sheet of its own, which stays light on a dark page: inverted, black hair would turn white. */
-const sheet =
-    '[--ink:var(--foreground)] [--sheet:var(--background)] dark:[--ink:var(--background)] dark:[--sheet:var(--foreground)]';
+const sheet = '[--ink:var(--foreground)] [--sheet:var(--background)]';
 
 /** The lens: its radius in canvas pixels, and how much more of the photo it takes in than it covers. */
 const R = 128;
@@ -77,7 +75,7 @@ export default function Portrait({ src, alt }: { src: string; alt: string }) {
                 onPointerLeave={(e) => e.pointerType === 'mouse' && move(rest)}
             >
                 <div
-                    className={`aspect-square w-full overflow-hidden rounded-[26px_18px_30px_16px/18px_30px_16px_26px] border-2 border-primary bg-background bg-(image:--paper) dark:bg-primary ${sheet}`}
+                    className={`aspect-square w-full overflow-hidden rounded-[26px_18px_30px_16px/18px_30px_16px_26px] border-2 border-primary bg-background bg-(image:--paper) ${sheet}`}
                 >
                     <Sketch label={alt} />
                 </div>

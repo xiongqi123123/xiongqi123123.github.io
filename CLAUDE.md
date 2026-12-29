@@ -121,7 +121,7 @@ content/<页面>/<条目 id>/
 - **图片要先压好再放进 `content/`**。`images.unoptimized: true`, 浏览器下的就是原图。现有图片都是 WebP, 规格见 `docs/content-structure.md` 第 7 节。
 - **换头像照片要重画线稿**: `Portrait.tsx` 里的 `Sketch` 是照着 `content/site/avatar.webp` 一笔笔描的, 镜片里露出的是照片。只换照片, 两边就对不上了。
 - **star 数是部署时拉的**: `scripts/update-stars.mjs` 改写 runner 上的 `entry.toml`, 不提交回仓库。`deploy.yml` 每天定时跑一次; 仓库 60 天没有活动时 GitHub 会停掉定时任务, 去 Actions 页面重新启用。
-- **深色模式的灰阶 50–700 已经反转**, 组件里直接写 `text-neutral-700` 就行。再写 `dark:text-neutral-300/400` 会反转两次, 变成深底深字。
+- **站点只有浅色一套, 不跟随系统**。颜色令牌在 `src/app/globals.css`, 组件里不写 `dark:`。
 
 ---
 
@@ -140,4 +140,4 @@ find out -type f \( -name '*.html' -o -name '*.js' -o -name '*.txt' \) -print0 \
  | while read -r p; do [ -f "out$p" ] || echo "DEAD $p"; done
 ```
 
-**滚动、hover、暗色模式这类观感, 静态产物验证不了** —— 需要 `npm run dev` 真实浏览器确认。改了这类东西要如实说明"只验证了 DOM/CSS, 没验证观感"。
+**滚动、hover 这类观感, 静态产物验证不了** —— 需要 `npm run dev` 真实浏览器确认。改了这类东西要如实说明"只验证了 DOM/CSS, 没验证观感"。
